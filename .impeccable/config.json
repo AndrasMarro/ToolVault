@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "svg/svg.html"
+        ],
+        "createdAt": "2026-12-13T20:57:14.097Z",
+        "reason": "Glow comes from the shared animated background scene in shared/fx.css, explicitly requested and approved by the user; user can freeze or hide it via the motion switch."
+      }
+    ]
+  }
+}

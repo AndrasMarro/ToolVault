@@ -607,9 +607,9 @@ sub {
 .explain {
   margin-top: 14px;
   padding: 12px 16px;
-  border-left: 3px solid var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
   background: var(--accent-soft);
-  border-radius: 0 10px 10px 0;
+  border-radius: 10px;
   line-height: 1.6;
   min-height: 3.4em;
   animation: bl-fade 0.35s cubic-bezier(0.22, 1, 0.36, 1);

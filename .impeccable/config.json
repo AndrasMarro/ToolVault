@@ -56,6 +56,12 @@
         ],
         "createdAt": "2026-12-13T21:19:20.199Z",
         "reason": "Comes from the shared hub look in shared/fx.css (gradient headings, accent glow, animated background) that the user requested and approved; the background can be frozen or hidden via the motion switch."
+      },
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-13T21:20:41.190Z",
+        "reason": "Montserrat is the hub's own typeface since the first version, used site-wide on purpose (paired with JetBrains Mono)."
       }
     ]
   }

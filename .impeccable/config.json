@@ -10,7 +10,52 @@
           "svg/svg.html"
         ],
         "createdAt": "2026-12-13T20:57:14.097Z",
-        "reason": "Glow comes from the shared animated background scene in shared/fx.css, explicitly requested and approved by the user; user can freeze or hide it via the motion switch."
+        "reason": "Comes from the shared hub look in shared/fx.css (gradient headings, accent glow, animated background) that the user requested and approved; the background can be frozen or hidden via the motion switch."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "data/data.html"
+        ],
+        "createdAt": "2026-12-13T21:19:20.164Z",
+        "reason": "Comes from the shared hub look in shared/fx.css (gradient headings, accent glow, animated background) that the user requested and approved; the background can be frozen or hidden via the motion switch."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "data/data.html"
+        ],
+        "createdAt": "2026-12-13T21:19:20.173Z",
+        "reason": "Comes from the shared hub look in shared/fx.css (gradient headings, accent glow, animated background) that the user requested and approved; the background can be frozen or hidden via the motion switch."
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "data/data.html"
+        ],
+        "createdAt": "2026-12-13T21:19:20.181Z",
+        "reason": "Comes from the shared hub look in shared/fx.css (gradient headings, accent glow, animated background) that the user requested and approved; the background can be frozen or hidden via the motion switch."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "svg/svg.html"
+        ],
+        "createdAt": "2026-12-13T21:19:20.191Z",
+        "reason": "Comes from the shared hub look in shared/fx.css (gradient headings, accent glow, animated background) that the user requested and approved; the background can be frozen or hidden via the motion switch."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "svg/svg.html"
+        ],
+        "createdAt": "2026-12-13T21:19:20.199Z",
+        "reason": "Comes from the shared hub look in shared/fx.css (gradient headings, accent glow, animated background) that the user requested and approved; the background can be frozen or hidden via the motion switch."
       }
     ]
   }

@@ -494,6 +494,14 @@
 
       <!-- #region Hero / Suche -->
       <p class="tagline" id="tagline"></p>
+      <p class="tour-row"><button type="button" class="tour-btn" id="tourBtn"></button></p>
+      <dialog class="tour" id="tour" aria-label="Intro video">
+        <video poster="./media/tour-de.jpg" controls playsinline preload="none">
+          <source src="./media/tour-de.mp4" type="video/mp4" />
+          <source src="./media/tour-de.webm" type="video/webm" />
+        </video>
+        <button type="button" class="tour-close" id="tourClose"></button>
+      </dialog>
 
       <div class="search-shell">
         <span class="glyph" aria-hidden="true">▸</span>
@@ -563,6 +571,8 @@
           metaSome: (v, n) => v + ' von ' + n + ' Tools · „/“ oder „f“ zum Fokussieren',
           empty: (q) => 'Keine Tools für „' + q + '“. Anderes Stichwort versuchen.',
           builtBy: 'gebaut von',
+          tourBtn: '▶ Kurze Einführung (2 Min.)',
+          tourClose: 'Schließen',
           linkedin: 'LinkedIn',
         },
         en: {
@@ -574,6 +584,8 @@
           metaSome: (v, n) => v + ' of ' + n + ' tools · press “/” or “f” to focus',
           empty: (q) => 'No tools for “' + q + '”. Try another keyword.',
           builtBy: 'built by',
+          tourBtn: '▶ Short intro (2 min, German)',
+          tourClose: 'Close',
           linkedin: 'LinkedIn',
         },
       };
@@ -1007,6 +1019,12 @@
         $('#themes').setAttribute('aria-label', dict.themesAria);
         $('#lang').setAttribute('aria-label', dict.langAria);
         $('#built-by').textContent = dict.builtBy;
+        $('#tourBtn').textContent = dict.tourBtn;
+        $('#tourClose').textContent = dict.tourClose;
+        // dieselbe Sprache auch in den Tools verwenden (gilt für die Sitzung)
+        try {
+          sessionStorage.setItem('tv-lang', LANG);
+        } catch (e) {}
         $('#footer-linkedin').textContent = dict.linkedin;
 
         document
@@ -1087,9 +1105,25 @@
       );
 
       // --- Start ---
-      // Sprache startet immer auf SITE.defaultLang (wird nicht gespeichert),
-      // der Umschalter gilt nur für die laufende Sitzung.
-      applyLang(SITE.defaultLang);
+      // Sprache: in der laufenden Sitzung gewählt (Hub oder Tool), sonst SITE.defaultLang
+      let startLang = SITE.defaultLang;
+      try {
+        startLang = sessionStorage.getItem('tv-lang') || startLang;
+      } catch (e) {}
+      applyLang(startLang);
+      // Einführungsvideo
+      const tour = $('#tour');
+      $('#tourBtn').addEventListener('click', () => {
+        tour.showModal();
+        tour.querySelector('video').play().catch(() => {});
+      });
+      const closeTour = () => {
+        tour.querySelector('video').pause();
+        tour.close();
+      };
+      $('#tourClose').addEventListener('click', closeTour);
+      tour.addEventListener('click', (e) => e.target === tour && closeTour());
+      tour.addEventListener('close', () => tour.querySelector('video').pause());
       search.focus();
       // #endregion
     </script>

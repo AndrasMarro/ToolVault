@@ -237,3 +237,202 @@ input[type='color'] {
     grid-template-columns: 5.5em minmax(0, 1fr) auto;
   }
 }
+
+/* #region Pfad verstehen */
+.path-learn {
+  margin-top: 14px;
+}
+.pl-in {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: flex-end;
+}
+.pl-in .field.grow {
+  flex: 1 1 320px;
+}
+.pl-in input {
+  font-family: var(--mono);
+}
+.pl-ex {
+  gap: 6px;
+}
+.pl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 14px;
+  align-items: start;
+}
+.pl-paper {
+  aspect-ratio: 1;
+  max-height: 520px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fbfbf7;
+  overflow: hidden;
+}
+.paper {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.paper .grid {
+  stroke: #cfd8e3;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.paper .axis {
+  stroke: #6b7b8f;
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+.paper .tick {
+  fill: #6b7b8f;
+  font-family: var(--mono);
+  text-anchor: middle;
+}
+.paper .tick.l {
+  text-anchor: start;
+}
+.paper .tick.r {
+  text-anchor: end;
+}
+.paper .done {
+  fill: none;
+  stroke: #1c2733;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.paper .cur {
+  fill: none;
+  stroke: #d6492f;
+  stroke-width: 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1000;
+  animation: pl-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.paper .jump {
+  stroke: #d6492f;
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  vector-effect: non-scaling-stroke;
+}
+.paper .cpl {
+  stroke: #1f6fb2;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+.paper .cp {
+  fill: #ffffff;
+  stroke: #1f6fb2;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.paper .pt {
+  fill: #1c2733;
+}
+.paper .pt.now {
+  fill: #d6492f;
+}
+.paper .ptl {
+  fill: #1c2733;
+  font-family: var(--mono);
+  font-weight: 700;
+}
+.paper .pen {
+  fill: none;
+  stroke: #d6492f;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+@keyframes pl-draw {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.pl-side .explain {
+  margin-top: 0;
+}
+.pl-abs {
+  margin-top: 12px;
+  font-size: 0.84rem;
+}
+.pl-tablewrap {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+.pl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+.pl-table th,
+.pl-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+.pl-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.pl-table tr[data-seg] {
+  cursor: pointer;
+}
+.pl-table tr.done td {
+  color: var(--text-muted);
+}
+.pl-table tr.on td {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.pl-table .tag {
+  font-size: 0.66rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+@media (max-width: 900px) {
+  .pl-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper .cur {
+    animation: none;
+  }
+}
+/* Druck: nur Raster + Tabelle, zum Nachzeichnen auf Papier */
+@media print {
+  body.print-path .wrap > *:not(#pathLearn),
+  body.print-path .pl-in,
+  body.print-path .player,
+  body.print-path .pl-abs,
+  body.print-path #plPrint {
+    display: none !important;
+  }
+  body.print-path #pathLearn {
+    border: 0;
+    box-shadow: none;
+  }
+  body.print-path .pl-grid {
+    grid-template-columns: 1fr;
+  }
+  body.print-path .pl-paper {
+    max-height: none;
+    width: 16cm;
+    border-color: #999;
+  }
+}
+/* #endregion */

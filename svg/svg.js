@@ -53,6 +53,29 @@
       dropHere: 'SVG hier ablegen',
       local: '🔒 Alles läuft lokal im Browser',
       bbox: (w, h) => `Box ${w} × ${h}`,
+      explainPath: '📐 Pfad erklären',
+      pl_title: 'Pfad verstehen · <path d="…">',
+      pl_print: '🖨 Raster drucken',
+      pl_lead: 'Ein Pfad ist eine Liste von Stift-Befehlen. <b>Großbuchstaben</b> = absolute Koordinaten (vom Ursprung oben links), <b>Kleinbuchstaben</b> = relativ zum aktuellen Punkt. Achtung: Die <b>y-Achse zeigt nach unten</b>.',
+      pl_showAbs: 'Alles als absolute Befehle anzeigen',
+      pl_err: 'Den Pfad konnte ich nicht lesen – er muss mit M oder m beginnen.',
+      pl_cmd: 'Befehl',
+      pl_meaning: 'Bedeutung',
+      pl_absCol: 'Absolut',
+      pl_from: 'von',
+      pl_to: 'nach',
+      pl_intro: (n) => `Der Pfad hat <b>${n} ${n === 1 ? 'Befehl' : 'Befehle'}</b>. Der Stift beginnt bei (0|0). Mit ▶ geht es Befehl für Befehl – genau so zeichnest du ihn auch auf Papier.`,
+      pl_done: 'Fertig – so sieht der ganze Pfad aus.',
+      M: (rel, p, q) => rel ? `<b>m</b> = Stift <b>relativ</b> versetzen, ohne zu zeichnen: von ${p} aus ${q.dxT} und ${q.dyT} → ${q.to}.` : `<b>M</b> = Stift anheben und an den Punkt ${q.to} setzen (Move to). Hier beginnt ein neuer Teilpfad.`,
+      L: (rel, p, q) => rel ? `<b>l</b> = Linie <b>relativ</b>: von ${p} aus ${q.dxT} und ${q.dyT} → ${q.to}.` : `<b>L</b> = gerade Linie von ${p} zum Punkt ${q.to} (Line to).`,
+      H: (rel, p, q) => rel ? `<b>h</b> = waagrechte Linie <b>relativ</b>: ${q.dxT} → ${q.to}. y bleibt gleich.` : `<b>H</b> = waagrechte Linie bis x = ${q.x} → ${q.to}. y bleibt gleich.`,
+      V: (rel, p, q) => rel ? `<b>v</b> = senkrechte Linie <b>relativ</b>: ${q.dyT} → ${q.to}.` : `<b>V</b> = senkrechte Linie bis y = ${q.y} → ${q.to}. x bleibt gleich.`,
+      Z: (rel, p, q) => `<b>${rel ? 'z' : 'Z'}</b> = Pfad schließen: gerade Linie von ${p} zurück zum Startpunkt ${q.to}. (z und Z bedeuten dasselbe.)`,
+      C: (rel, p, q) => `<b>${rel ? 'c' : 'C'}</b> = kubische Bézierkurve von ${p} nach ${q.to}. Die zwei Kontrollpunkte ${q.c1} und ${q.c2} ziehen die Kurve wie Magnete an${rel ? ' (alle Werte relativ zum Startpunkt)' : ''}.`,
+      S: (rel, p, q) => `<b>${rel ? 's' : 'S'}</b> = glatte Fortsetzung einer Kurve nach ${q.to}: Der erste Kontrollpunkt ${q.c1} wird vom vorherigen gespiegelt, der zweite ist ${q.c2}.`,
+      Q: (rel, p, q) => `<b>${rel ? 'q' : 'Q'}</b> = quadratische Bézierkurve von ${p} nach ${q.to} mit einem Kontrollpunkt ${q.c1}${rel ? ' (relativ)' : ''}.`,
+      T: (rel, p, q) => `<b>${rel ? 't' : 'T'}</b> = glatte quadratische Fortsetzung nach ${q.to}; der Kontrollpunkt ${q.c1} wird gespiegelt.`,
+      A: (rel, p, q) => `<b>${rel ? 'a' : 'A'}</b> = Bogen (Ellipsenstück) von ${p} nach ${q.to} mit Radien ${q.rx} und ${q.ry}${q.rot ? `, um ${q.rot}° gedreht` : ''}; ${q.large ? 'großer' : 'kleiner'} Bogen, ${q.sweep ? 'im' : 'gegen den'} Uhrzeigersinn.`,
     },
     en: {
       pageTitle: 'SVG Studio',
@@ -93,6 +116,29 @@
       dropHere: 'Drop SVG here',
       local: '🔒 Everything runs locally in your browser',
       bbox: (w, h) => `box ${w} × ${h}`,
+      explainPath: '📐 Explain path',
+      pl_title: 'Understand a path · <path d="…">',
+      pl_print: '🖨 Print grid',
+      pl_lead: 'A path is a list of pen commands. <b>Upper case</b> = absolute coordinates (from the origin top left), <b>lower case</b> = relative to the current point. Careful: the <b>y axis points down</b>.',
+      pl_showAbs: 'Show everything as absolute commands',
+      pl_err: 'I could not read the path – it has to start with M or m.',
+      pl_cmd: 'Command',
+      pl_meaning: 'Meaning',
+      pl_absCol: 'Absolute',
+      pl_from: 'from',
+      pl_to: 'to',
+      pl_intro: (n) => `The path has <b>${n} ${n === 1 ? 'command' : 'commands'}</b>. The pen starts at (0|0). Use ▶ to go command by command – exactly how you would draw it on paper.`,
+      pl_done: 'Done – this is the whole path.',
+      M: (rel, p, q) => rel ? `<b>m</b> = move the pen <b>relatively</b> without drawing: from ${p}, ${q.dxT} and ${q.dyT} → ${q.to}.` : `<b>M</b> = lift the pen and put it at ${q.to} (move to). A new subpath starts here.`,
+      L: (rel, p, q) => rel ? `<b>l</b> = line <b>relative</b>: from ${p}, ${q.dxT} and ${q.dyT} → ${q.to}.` : `<b>L</b> = straight line from ${p} to ${q.to} (line to).`,
+      H: (rel, p, q) => rel ? `<b>h</b> = horizontal line <b>relative</b>: ${q.dxT} → ${q.to}. y stays the same.` : `<b>H</b> = horizontal line to x = ${q.x} → ${q.to}. y stays the same.`,
+      V: (rel, p, q) => rel ? `<b>v</b> = vertical line <b>relative</b>: ${q.dyT} → ${q.to}.` : `<b>V</b> = vertical line to y = ${q.y} → ${q.to}. x stays the same.`,
+      Z: (rel, p, q) => `<b>${rel ? 'z' : 'Z'}</b> = close the path: straight line from ${p} back to the start ${q.to}. (z and Z mean the same.)`,
+      C: (rel, p, q) => `<b>${rel ? 'c' : 'C'}</b> = cubic Bézier curve from ${p} to ${q.to}. The two control points ${q.c1} and ${q.c2} pull the curve like magnets${rel ? ' (all values relative to the start point)' : ''}.`,
+      S: (rel, p, q) => `<b>${rel ? 's' : 'S'}</b> = smooth continuation of a curve to ${q.to}: the first control point ${q.c1} is the mirror of the previous one, the second is ${q.c2}.`,
+      Q: (rel, p, q) => `<b>${rel ? 'q' : 'Q'}</b> = quadratic Bézier curve from ${p} to ${q.to} with one control point ${q.c1}${rel ? ' (relative)' : ''}.`,
+      T: (rel, p, q) => `<b>${rel ? 't' : 'T'}</b> = smooth quadratic continuation to ${q.to}; the control point ${q.c1} is mirrored.`,
+      A: (rel, p, q) => `<b>${rel ? 'a' : 'A'}</b> = arc (piece of an ellipse) from ${p} to ${q.to} with radii ${q.rx} and ${q.ry}${q.rot ? `, rotated ${q.rot}°` : ''}; ${q.large ? 'large' : 'small'} arc, ${q.sweep ? 'clockwise' : 'counter-clockwise'}.`,
     },
   };
   const t = TV.t;
@@ -314,7 +360,7 @@
     const text = el.children.length === 0 && el.textContent.trim() ? `<div class="arow"><code>#text</code><span class="aval"><input type="text" data-text value="${esc(el.textContent)}"></span><span></span></div>` : '';
     box.innerHTML = `<div class="attrs">${rows}${text}</div>
       <div class="row add"><input type="text" id="newName" placeholder="${esc(t('attrName'))}" spellcheck="false"><input type="text" id="newVal" placeholder="${esc(t('attrValue'))}" spellcheck="false"><button class="btn sm" id="addAttr">${esc(t('addAttr'))}</button></div>
-      <div class="row acts"><button class="btn sm" id="selParent" ${el === model.root ? 'disabled' : ''}>${esc(t('parent'))}</button><button class="btn sm" id="dupEl" ${el === model.root ? 'disabled' : ''}>${esc(t('dup'))}</button><button class="btn sm" id="delEl" ${el === model.root ? 'disabled' : ''}>${esc(t('del'))}</button><span class="spacer"></span><span class="mono muted small">${esc(bb)}</span></div>`;
+      <div class="row acts"><button class="btn sm" id="selParent" ${el === model.root ? 'disabled' : ''}>${esc(t('parent'))}</button><button class="btn sm" id="dupEl" ${el === model.root ? 'disabled' : ''}>${esc(t('dup'))}</button><button class="btn sm" id="delEl" ${el === model.root ? 'disabled' : ''}>${esc(t('del'))}</button>${el.localName === 'path' ? `<button class="btn sm" id="explainSel">${esc(t('explainPath'))}</button>` : ''}<span class="spacer"></span><span class="mono muted small">${esc(bb)}</span></div>`;
     requestAnimationFrame(drawSelBox);
   }
   /** Modell geändert → Code neu schreiben, Auswahl behalten */
@@ -370,6 +416,10 @@
       if (!/^[a-zA-Z_:][\w:.-]*$/.test(n) || /^on/i.test(n)) return;
       el.setAttribute(n, $('#newVal').value);
       return commitModel();
+    }
+    if (e.target.id === 'explainSel') {
+      loadPath(el.getAttribute('d') || '');
+      return $('#pathLearn').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     if (e.target.id === 'selParent' && el.parentElement) return select(+el.parentElement.getAttribute(MARK));
     if (e.target.id === 'dupEl') {
@@ -598,6 +648,238 @@
   });
   // #endregion
 
+  // #region Pfad verstehen: d-Attribut Befehl für Befehl
+  const ARGN = { M: 2, L: 2, H: 1, V: 1, Z: 0, C: 6, S: 4, Q: 4, T: 2, A: 7 };
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const pt = (x, y) => `(${r2(x)}|${r2(y)})`;
+  /** d → Liste von Segmenten mit absoluten Koordinaten */
+  function parsePath(d) {
+    const toks = d.match(/[MmLlHhVvZzCcSsQqTtAa]|[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/g) || [];
+    if (!toks.length || !/^[Mm]$/.test(toks[0])) return null;
+    const segs = [];
+    let i = 0;
+    let cmd = null;
+    let x = 0;
+    let y = 0;
+    let sx = 0;
+    let sy = 0;
+    let lastC = null; // letzter Kontrollpunkt für S/T
+    let lastType = '';
+    while (i < toks.length) {
+      if (/[A-Za-z]/.test(toks[i])) cmd = toks[i++];
+      else if (!cmd) return null;
+      const U = cmd.toUpperCase();
+      const rel = cmd !== U;
+      const n = ARGN[U];
+      const a = toks.slice(i, i + n).map(Number);
+      if (a.length < n || a.some(Number.isNaN)) break;
+      i += n;
+      const from = [x, y];
+      const ox = rel ? x : 0;
+      const oy = rel ? y : 0;
+      const q = {};
+      let abs = '';
+      let draw = '';
+      if (U === 'M') {
+        x = ox + a[0];
+        y = oy + a[1];
+        sx = x;
+        sy = y;
+        Object.assign(q, { dx: r2(a[0]), dy: r2(a[1]) });
+        abs = `M ${r2(x)} ${r2(y)}`;
+      } else if (U === 'L' || U === 'T') {
+        if (U === 'T') {
+          const c = lastType === 'Q' || lastType === 'T' ? [2 * x - lastC[0], 2 * y - lastC[1]] : [x, y];
+          q.c1 = pt(...c);
+          lastC = c;
+        }
+        x = ox + a[0];
+        y = oy + a[1];
+        Object.assign(q, { dx: r2(a[0]), dy: r2(a[1]) });
+        abs = `${U} ${r2(x)} ${r2(y)}`;
+      } else if (U === 'H') {
+        x = ox + a[0];
+        Object.assign(q, { dx: r2(a[0]), x: r2(x) });
+        abs = `H ${r2(x)}`;
+      } else if (U === 'V') {
+        y = oy + a[0];
+        Object.assign(q, { dy: r2(a[0]), y: r2(y) });
+        abs = `V ${r2(y)}`;
+      } else if (U === 'Z') {
+        x = sx;
+        y = sy;
+        abs = 'Z';
+      } else if (U === 'C') {
+        const c1 = [ox + a[0], oy + a[1]];
+        const c2 = [ox + a[2], oy + a[3]];
+        x = ox + a[4];
+        y = oy + a[5];
+        Object.assign(q, { c1: pt(...c1), c2: pt(...c2), cps: [c1, c2] });
+        lastC = c2;
+        abs = `C ${r2(c1[0])} ${r2(c1[1])}, ${r2(c2[0])} ${r2(c2[1])}, ${r2(x)} ${r2(y)}`;
+      } else if (U === 'S') {
+        const c1 = lastType === 'C' || lastType === 'S' ? [2 * x - lastC[0], 2 * y - lastC[1]] : [x, y];
+        const c2 = [ox + a[0], oy + a[1]];
+        x = ox + a[2];
+        y = oy + a[3];
+        Object.assign(q, { c1: pt(...c1), c2: pt(...c2), cps: [c1, c2] });
+        lastC = c2;
+        abs = `C ${r2(c1[0])} ${r2(c1[1])}, ${r2(c2[0])} ${r2(c2[1])}, ${r2(x)} ${r2(y)}`;
+      } else if (U === 'Q') {
+        const c1 = [ox + a[0], oy + a[1]];
+        x = ox + a[2];
+        y = oy + a[3];
+        Object.assign(q, { c1: pt(...c1), cps: [c1] });
+        lastC = c1;
+        abs = `Q ${r2(c1[0])} ${r2(c1[1])}, ${r2(x)} ${r2(y)}`;
+      } else if (U === 'A') {
+        x = ox + a[5];
+        y = oy + a[6];
+        Object.assign(q, { rx: r2(a[0]), ry: r2(a[1]), rot: r2(a[2]), large: !!a[3], sweep: !!a[4] });
+        abs = `A ${r2(a[0])} ${r2(a[1])} ${r2(a[2])} ${a[3] ? 1 : 0} ${a[4] ? 1 : 0} ${r2(x)} ${r2(y)}`;
+      }
+      if (U === 'T' && q.c1) abs = `Q ${q.c1.replace(/[()]/g, '').replace('|', ' ')}, ${r2(x)} ${r2(y)}`;
+      q.to = pt(x, y);
+      draw = abs;
+      segs.push({ cmd, U, rel, args: a, from, to: [x, y], q, abs, draw, orig: cmd + (a.length ? ' ' + a.map(r2).join(' ') : '') });
+      lastType = U;
+      // nach M folgende Zahlenpaare sind implizite Linien
+      if (U === 'M') cmd = rel ? 'l' : 'L';
+      if (U === 'Z') cmd = null;
+    }
+    return segs.length ? segs : null;
+  }
+  // „Karopapier“: Raster mit beschrifteten Achsen, bisher gezeichnete Segmente, aktuelles hervorgehoben
+  function paperSvg(segs, upto) {
+    const pts = [[0, 0]];
+    segs.forEach((g) => {
+      pts.push(g.to);
+      (g.q.cps || []).forEach((c) => pts.push(c));
+    });
+    let x0 = Math.min(...pts.map((p) => p[0]));
+    let y0 = Math.min(...pts.map((p) => p[1]));
+    let x1 = Math.max(...pts.map((p) => p[0]));
+    let y1 = Math.max(...pts.map((p) => p[1]));
+    const range = Math.max(x1 - x0, y1 - y0, 1);
+    const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000].find((s) => range / s <= 16) || 1000;
+    x0 = Math.floor(x0 / step) * step - step;
+    y0 = Math.floor(y0 / step) * step - step;
+    x1 = Math.ceil(x1 / step) * step + step;
+    y1 = Math.ceil(y1 / step) * step + step;
+    const W = x1 - x0;
+    const H = y1 - y0;
+    const fs = Math.max(W, H) / 42;
+    let g = '';
+    for (let x = x0; x <= x1; x += step) g += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" class="${x === 0 ? 'axis' : 'grid'}"/>`;
+    for (let y = y0; y <= y1; y += step) g += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" class="${y === 0 ? 'axis' : 'grid'}"/>`;
+    for (let x = x0 + step; x < x1; x += step) g += `<text x="${x}" y="${y0 + fs * 1.2}" class="tick" font-size="${fs}">${r2(x)}</text>`;
+    for (let y = y0 + step; y < y1; y += step) g += `<text x="${x0 + fs * 0.4}" y="${y + fs * 0.35}" class="tick l" font-size="${fs}">${r2(y)}</text>`;
+    // gezeichnete Segmente
+    let d = '';
+    segs.slice(0, upto).forEach((s) => (d += s.draw + ' '));
+    const cur = segs[upto - 1];
+    let hl = '';
+    if (cur && cur.U !== 'M') hl = `<path d="M ${cur.from[0]} ${cur.from[1]} ${cur.draw === 'Z' ? `L ${cur.to[0]} ${cur.to[1]}` : cur.draw}" class="cur"/>`;
+    if (cur && cur.U === 'M') hl = `<line x1="${cur.from[0]}" y1="${cur.from[1]}" x2="${cur.to[0]}" y2="${cur.to[1]}" class="jump"/>`;
+    const cps = cur && cur.q.cps ? cur.q.cps.map((c, i) => `<line x1="${i === 0 ? cur.from[0] : cur.to[0]}" y1="${i === 0 ? cur.from[1] : cur.to[1]}" x2="${c[0]}" y2="${c[1]}" class="cpl"/><circle cx="${c[0]}" cy="${c[1]}" r="${fs * 0.3}" class="cp"/>`).join('') : '';
+    // Punkte mit Koordinaten
+    const dots = segs
+      .slice(0, upto)
+      .filter((s) => s.U !== 'Z')
+      .map((s, i, arr) => `<circle cx="${s.to[0]}" cy="${s.to[1]}" r="${fs * 0.28}" class="pt ${s === cur ? 'now' : ''}"/>${s === cur || arr.length < 12 ? `<text x="${s.to[0] + fs * 0.5}" y="${s.to[1] - fs * 0.5}" class="ptl" font-size="${fs * 0.9}">${r2(s.to[0])}|${r2(s.to[1])}</text>` : ''}`)
+      .join('');
+    const pen = cur ? `<circle cx="${cur.to[0]}" cy="${cur.to[1]}" r="${fs * 0.55}" class="pen"/>` : `<circle cx="0" cy="0" r="${fs * 0.55}" class="pen"/>`;
+    return `<svg viewBox="${x0} ${y0} ${W} ${H}" class="paper" preserveAspectRatio="xMidYMid meet"><g>${g}</g><path d="${d}" class="done"/>${hl}${cps}${dots}${pen}<text x="${x1 - fs * 0.4}" y="${y0 + fs * 2.6}" class="tick r" font-size="${fs}">x →</text><text x="${x0 + fs * 0.4}" y="${y1 - fs * 0.6}" class="tick l" font-size="${fs}">y ↓</text></svg>`;
+  }
+  const PL = { segs: [], idx: 0, timer: null };
+  function loadPath(d) {
+    $('#plD').value = d;
+    PL.idx = 0;
+    renderPath();
+  }
+  function renderPath() {
+    const segs = parsePath($('#plD').value);
+    $('#plErr').textContent = segs ? '' : t('pl_err');
+    if (!segs) return;
+    PL.segs = segs;
+    PL.idx = Math.min(PL.idx, segs.length);
+    const L = STRINGS[TV.lang] || STRINGS.en;
+    const absMode = $('#plAbs').checked;
+    $('#plPaper').innerHTML = paperSvg(segs, PL.idx);
+    const cur = segs[PL.idx - 1];
+    if (cur) {
+      // Richtungen in Worten: negativ = links/oben
+      const de = TV.lang === 'de';
+      const dx = cur.q.dx ?? 0;
+      const dy = cur.q.dy ?? 0;
+      cur.q.dxT = dx === 0 ? (de ? '0 waagrecht' : '0 horizontally') : `${Math.abs(dx)} ${de ? (dx > 0 ? 'nach rechts' : 'nach links') : dx > 0 ? 'to the right' : 'to the left'}`;
+      cur.q.dyT = dy === 0 ? (de ? '0 senkrecht' : '0 vertically') : `${Math.abs(dy)} ${de ? (dy > 0 ? 'nach unten' : 'nach oben') : dy > 0 ? 'down' : 'up'}`;
+    }
+    $('#plExplain').innerHTML = !cur ? L.pl_intro(segs.length) : L[cur.U](cur.rel, pt(...cur.from), cur.q) + (PL.idx === segs.length ? ' ' + L.pl_done : '');
+    $('#plStep').textContent = `${PL.idx} / ${segs.length}`;
+    $('#plTable').innerHTML =
+      `<thead><tr><th>#</th><th>${L.pl_cmd}</th><th>${L.pl_absCol}</th><th>${L.pl_from} → ${L.pl_to}</th></tr></thead><tbody>` +
+      segs
+        .map(
+          (g, i) =>
+            `<tr class="${i === PL.idx - 1 ? 'on' : i < PL.idx ? 'done' : ''}" data-seg="${i + 1}"><td>${i + 1}</td><td class="mono">${esc(absMode ? g.abs : g.orig)} <span class="tag">${g.rel ? 'rel' : 'abs'}</span></td><td class="mono">${esc(g.abs)}</td><td class="mono">${pt(...g.from)} → ${pt(...g.to)}</td></tr>`,
+        )
+        .join('') +
+      '</tbody>';
+    $('#plPrev').disabled = $('#plFirst').disabled = PL.idx === 0;
+    $('#plNext').disabled = $('#plLast').disabled = PL.idx === segs.length;
+    $('#plPlay').textContent = PL.timer ? (TV.lang === 'de' ? '⏸ Pause' : '⏸ Pause') : PL.idx === segs.length ? (TV.lang === 'de' ? '↺ Nochmal' : '↺ Replay') : TV.lang === 'de' ? '▶ Zeichnen' : '▶ Draw';
+  }
+  const plGo = (i) => {
+    PL.idx = Math.max(0, Math.min(PL.segs.length, i));
+    renderPath();
+  };
+  const plStop = () => {
+    clearInterval(PL.timer);
+    PL.timer = null;
+    renderPath();
+  };
+  $('#plD').addEventListener('input', () => {
+    PL.idx = 0;
+    renderPath();
+  });
+  $('#plAbs').addEventListener('change', renderPath);
+  $('#plFirst').addEventListener('click', () => (plStop(), plGo(0)));
+  $('#plPrev').addEventListener('click', () => (plStop(), plGo(PL.idx - 1)));
+  $('#plNext').addEventListener('click', () => (plStop(), plGo(PL.idx + 1)));
+  $('#plLast').addEventListener('click', () => (plStop(), plGo(PL.segs.length)));
+  $('#plPlay').addEventListener('click', () => {
+    if (PL.timer) return plStop();
+    if (PL.idx >= PL.segs.length) PL.idx = 0;
+    PL.timer = setInterval(() => (PL.idx >= PL.segs.length ? plStop() : plGo(PL.idx + 1)), 1300);
+    renderPath();
+  });
+  $('#plTable').addEventListener('click', (e) => {
+    const tr = e.target.closest('[data-seg]');
+    if (tr) (plStop(), plGo(+tr.dataset.seg));
+  });
+  const PATH_EX = {
+    'Dreieck (abs)': 'M 10 10 L 90 10 L 50 80 Z',
+    'Dreieck (rel)': 'm 10 10 l 80 0 l -40 70 z',
+    'Haus H/V': 'M 20 90 V 50 L 50 20 L 80 50 V 90 Z M 42 90 v -22 h 16 v 22',
+    'Kurven Q/C': 'M 10 80 Q 50 10 90 80 M 10 50 C 30 0, 70 100, 90 50',
+    'Bogen A': 'M 20 60 A 30 30 0 0 1 80 60',
+  };
+  $('#plEx').innerHTML = Object.keys(PATH_EX)
+    .map((k) => `<button type="button" class="btn sm" data-pex="${esc(k)}">${esc(k)}</button>`)
+    .join('');
+  $('#plEx').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pex]');
+    if (b) (plStop(), loadPath(PATH_EX[b.dataset.pex]));
+  });
+  $('#plPrint').addEventListener('click', () => {
+    document.body.classList.add('print-path');
+    const off = () => (document.body.classList.remove('print-path'), removeEventListener('afterprint', off));
+    addEventListener('afterprint', off);
+    print();
+  });
+  // #endregion
+
   // #region Start
   TV.init({
     glyph: '<>',
@@ -606,6 +888,7 @@
       if (!model) return;
       $('#sample').options[0].textContent = t('samples');
       render();
+      renderPath();
     },
   });
   $$('#bgSeg button')[0].setAttribute('aria-selected', 'true');
@@ -621,6 +904,7 @@
   } catch (e) {}
   code.value = start;
   render();
-  window.SvgStudio = { parse, minify, pretty, replaceColor: (a, b) => (replaceColor(a, b), commitModel()), select, get code() { return code.value; } };
+  loadPath('M 10 10 L 90 10 L 50 80 Z');
+  window.SvgStudio = { parsePath, parse, minify, pretty, replaceColor: (a, b) => (replaceColor(a, b), commitModel()), select, get code() { return code.value; } };
   // #endregion
 })();

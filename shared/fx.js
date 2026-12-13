@@ -17,6 +17,7 @@
     "encode": "<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"/><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"/><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"/><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"/>",
     "bits": "<rect x=\"14\" y=\"14\" width=\"4\" height=\"6\" rx=\"2\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"6\" rx=\"2\"/><path d=\"M6 20h4\"/><path d=\"M14 10h4\"/><path d=\"M6 14h2v6\"/><path d=\"M14 4h2v6\"/>",
     "svg": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 12.5 8 15l2 2.5\"/><path d=\"m14 12.5 2 2.5-2 2.5\"/>",
+    "data": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>",
     "text": "<path d=\"M12 4v16\"/><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/><path d=\"M9 20h6\"/>",
     "regex": "<path d=\"M17 3v10\"/><path d=\"m12.67 5.5 8.66 5\"/><path d=\"m12.67 10.5 8.66-5\"/><path d=\"M9 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2z\"/>",
     "time": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>",
@@ -158,17 +159,19 @@
 
   // #region Verwandte Tools: kleine Linkzeile unter der Überschrift
   const RELATED = {
-    bits: ['encode', 'color', 'unit-converter'],
+    bits: ['data', 'encode', 'color', 'unit-converter'],
+    data: ['bits', 'unit-converter', 'svg'],
     encode: ['bits'],
     color: ['bits', 'svg'],
-    'unit-converter': ['bits'],
-    svg: ['icon', 'color'],
+    'unit-converter': ['bits', 'data'],
+    svg: ['icon', 'color', 'data'],
     icon: ['svg'],
   };
   const TOOL = {
     bits: { de: 'Bit Lab – Zahlensysteme & Logik', en: 'Bit Lab – number bases & logic', url: '../bits/bits.html' },
     encode: { de: 'Encode & Hash (Hex, Binär, Base64)', en: 'Encode & Hash (hex, binary, Base64)', url: '../encode/encode.html' },
     color: { de: 'Farb-Konverter (Hex-Farben)', en: 'Color Converter (hex colours)', url: '../color/color.html' },
+    data: { de: 'Data Lab (Parität, Hamming, Huffman, Speicher)', en: 'Data Lab (parity, Hamming, Huffman, storage)', url: '../data/data.html' },
     svg: { de: 'SVG Studio (SVG bearbeiten)', en: 'SVG Studio (edit SVGs)', url: '../svg/svg.html' },
     icon: { de: 'Icon Builder (Icons bauen)', en: 'Icon Builder (build icons)', url: '../icon/icon.html' },
     'unit-converter': { de: 'Einheiten-Rechner (Bit & Byte)', en: 'Unit Converter (bits & bytes)', url: '../unit-converter/unit-converter.html' },

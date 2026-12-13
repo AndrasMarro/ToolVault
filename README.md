@@ -9,11 +9,12 @@ Everything runs locally in the browser – no build step, no backend. Open `inde
 | Unit Converter | `unit-converter/` | 15+ unit categories, physics, chemistry, live FX rates (DE/EN) |
 | FileFlip | `fileflip/` | Create, merge and split PDFs; convert and compress images; Video tab: MP4/WebM/GIF, MP3/WAV, trim and resize (ffmpeg.wasm, page in `video/`) |
 | Icon Builder | `icon/` | Design app and SVG icons (1,890 Lucide glyphs, shapes, text, emoji, gradients, patterns, shadows) and export for iOS, Android, web/PWA, macOS and Windows as one ZIP |
+| SVG Studio | `svg/` | Open and edit SVGs live: code and sandboxed preview side by side, click elements to edit attributes, replace colours everywhere, format/minify, export SVG/PNG/data URI |
 | Color Converter | `color/` | Colour wheel with harmonies, colour names, gradients, WCAG contrast, all formats |
 | Color Vision | `vision/` | Name colours in photos or via camera, colour vision test, simulate and compensate colour blindness |
 | JSON Formatter | `json/` | Validate, format, minify, repair and explore JSON as a tree |
 | Password Generator | `password/` | Passwords, passphrases and PINs with entropy and a strength check |
-| Bit Lab | `bits/` | Convert between bases 2–36 (including fractions with repeating digits), + − × ÷ AND/OR/XOR/NOT/shifts two's complement and IEEE 754 floats (half/float/double) – instantly or step by step with animated explanations |
+| Bit Lab | `bits/` | Convert between bases 2–36 (including fractions with repeating digits), + − × ÷, AND/OR/XOR/NOT/shifts, two's complement and IEEE 754 floats (half/float/double) – instantly or step by step with animated explanations |
 | Encode & Hash | `encode/` | Base64, URL, HTML, hex, binary, Unicode · MD5/SHA/HMAC · JWT |
 | Text Toolkit | `text/` | Word counts, case conversion, line operations, find & replace |
 | Regex Tester | `regex/` | Live regex matching with groups, replace preview and presets |

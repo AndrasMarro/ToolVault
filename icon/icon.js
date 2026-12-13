@@ -105,6 +105,7 @@
       hide: 'Ein-/ausblenden',
       appName: 'App-Name (für Manifest und Vorschau)',
       copySvg: 'SVG kopieren',
+      toSvgStudio: 'Im SVG Studio öffnen ↗',
       copy: 'Kopieren',
       snippet: 'HTML-Code für den <head>',
       zip: (n) => `⬇ ZIP mit ${n} Dateien herunterladen`,
@@ -231,6 +232,7 @@
       hide: 'Show/hide',
       appName: 'App name (for manifest and preview)',
       copySvg: 'Copy SVG',
+      toSvgStudio: 'Open in SVG Studio ↗',
       copy: 'Copy',
       snippet: 'HTML for the <head>',
       zip: (n) => `⬇ Download ZIP with ${n} files`,
@@ -1604,6 +1606,12 @@
   });
   $('#dlSvg').addEventListener('click', () => TV.download(`${slug()}.svg`, svg(), 'image/svg+xml'));
   $('#copySvg').addEventListener('click', () => TV.copy(svg(), 'SVG'));
+  $('#toSvgStudio').addEventListener('click', () => {
+    try {
+      localStorage.setItem('tv-svg-handoff', svg({ size: 512 }));
+    } catch (e) {}
+    location.href = '../svg/svg.html';
+  });
   $('#dlPng').addEventListener('click', async () => {
     const s = +$('#pngSize').value;
     TV.download(`${slug()}-${s}.png`, await png({}, s));

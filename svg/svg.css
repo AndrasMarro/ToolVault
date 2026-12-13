@@ -1,0 +1,239 @@
+/* SVG Studio · Seitenstil (ergänzt shared/tv.css + fx.css) */
+
+.wrap {
+  max-width: 1320px;
+}
+.hint {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin: 10px 0 0;
+}
+.small {
+  font-size: 0.72rem;
+}
+.toolbar .row {
+  gap: 8px;
+}
+.toolbar select {
+  width: auto;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+}
+.meta {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.file-btn {
+  position: relative;
+  overflow: hidden;
+}
+.file-btn input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.png-pick {
+  display: inline-flex;
+}
+.png-pick .btn {
+  border-radius: 9px 0 0 9px;
+}
+.png-pick select {
+  border-radius: 0 9px 9px 0;
+  border-left: 0;
+}
+
+/* #region Code + Vorschau */
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+  align-items: start;
+}
+.studio > .box {
+  margin-top: 0;
+}
+#code {
+  min-height: 480px;
+  height: 480px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+  tab-size: 2;
+}
+#code + .msg {
+  margin-top: 8px;
+}
+.msg.bad:empty {
+  display: none;
+}
+.view-tools {
+  gap: 8px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.stage {
+  position: relative;
+  height: 480px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: auto;
+  resize: vertical;
+}
+.stage-inner {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  box-sizing: border-box;
+}
+/* Fit: Block mit fester Höhe, das SVG skaliert sich selbst hinein (preserveAspectRatio) */
+.stage-inner:not(.zoomed) {
+  display: block;
+}
+.stage-inner.zoomed {
+  min-width: max-content;
+  min-height: max-content;
+}
+.bg-checker {
+  background: repeating-conic-gradient(#d9d9d9 0 25%, #ffffff 0 50%) 0 0 / 18px 18px;
+}
+.bg-light {
+  background: #ffffff;
+}
+.bg-dark {
+  background: #111214;
+}
+.selbox {
+  position: absolute;
+  pointer-events: none;
+  border: 1.5px dashed var(--accent);
+  border-radius: 3px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.12);
+  transition:
+    left 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* #endregion */
+
+/* #region Inspector + Farben */
+.attrs {
+  display: grid;
+  gap: 6px;
+}
+.arow {
+  display: grid;
+  grid-template-columns: minmax(6em, 9em) minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.arow code {
+  font-size: 0.78rem;
+  color: var(--accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aval {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.aval input[type='text'] {
+  padding: 6px 9px;
+  font-size: 0.82rem;
+}
+input[type='color'] {
+  width: 38px;
+  height: 32px;
+  flex: none;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+}
+.add,
+.acts {
+  margin-top: 12px;
+  gap: 8px;
+}
+.add input {
+  flex: 1 1 120px;
+  width: auto;
+  padding: 6px 9px;
+  font-size: 0.82rem;
+}
+.colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px;
+}
+.crow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 10px 6px 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.crow:hover {
+  border-color: var(--accent);
+}
+.cinfo {
+  display: grid;
+  min-width: 0;
+}
+.cinfo code {
+  font-size: 0.8rem;
+}
+.cname {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cn {
+  font: 0.7rem var(--mono);
+  color: var(--text-muted);
+}
+.dropzone-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  border: 3px dashed var(--accent);
+  font: 700 1.2rem var(--mono);
+  color: var(--accent);
+  pointer-events: none;
+}
+/* #endregion */
+
+@media (max-width: 900px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #code,
+  .stage {
+    height: 360px;
+    min-height: 260px;
+  }
+}
+@media (max-width: 560px) {
+  .arow {
+    grid-template-columns: 5.5em minmax(0, 1fr) auto;
+  }
+}

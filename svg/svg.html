@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-theme="black">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta
+      name="description"
+      content="SVG Studio: open, view and edit SVG files live – code and preview side by side, click elements to edit attributes, swap colours, format, minify and export as SVG, PNG or data URI."
+    />
+    <title>SVG Studio · ToolVault</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared/tv.css?v=3.6" />
+    <link rel="stylesheet" href="svg.css?v=3.6" />
+    <script src="../shared/tv.js?v=3.6"></script>
+    <script src="../shared/color.js?v=3.6"></script>
+    <script src="../shared/vendor/purify.js"></script>
+    <link rel="stylesheet" href="../shared/fx.css?v=3.6" />
+    <script src="../shared/fx.js?v=3.6"></script>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <a class="wordmark" href="../index.html"
+          ><span class="prompt">~/</span><span class="hub">ToolVault</span
+          ><span class="prompt">/</span><span class="tool">svg</span></a
+        >
+        <div class="topbar-right">
+          <div class="themes" id="themes" role="group" aria-label="Theme"></div>
+          <div class="lang" id="lang" role="group" aria-label="Language">
+            <button data-lang="de">DE</button><span class="divider" aria-hidden="true">·</span
+            ><button data-lang="en">EN</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="hero">
+        <p class="kicker" data-i18n="kicker"></p>
+        <h1 data-i18n-html="title"></h1>
+        <p data-i18n="lead"></p>
+      </section>
+
+      <div class="box toolbar">
+        <div class="row">
+          <label class="btn primary file-btn"
+            ><span data-i18n="open"></span><input type="file" id="file" accept=".svg,image/svg+xml"
+          /></label>
+          <select id="sample" aria-label="Samples">
+            <option value="" data-i18n="samples"></option>
+          </select>
+          <button class="btn" id="undo" data-i18n="undo"></button>
+          <button class="btn" id="format" data-i18n="format"></button>
+          <button class="btn" id="minify" data-i18n="minify"></button>
+          <span class="spacer"></span>
+          <button class="btn" id="dlSvg">⬇ SVG</button>
+          <span class="png-pick"
+            ><button class="btn" id="dlPng">⬇ PNG</button
+            ><select id="pngSize" aria-label="PNG size">
+              <option>256</option>
+              <option>512</option>
+              <option selected>1024</option>
+              <option>2048</option>
+            </select></span
+          >
+          <button class="btn" id="copyUri" data-i18n="copyUri"></button>
+        </div>
+        <div class="row meta mono" id="meta"></div>
+      </div>
+
+      <div class="studio">
+        <section class="box pane-code">
+          <h2 class="box-title"><span>Code</span><span class="pill" id="bytes"></span></h2>
+          <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="SVG code"></textarea>
+          <div class="msg bad" id="err"></div>
+        </section>
+
+        <section class="box pane-view">
+          <h2 class="box-title">
+            <span data-i18n="preview"></span>
+            <span class="row view-tools">
+              <span class="seg small" id="bgSeg">
+                <button data-bg="checker" data-i18n="bg_checker"></button>
+                <button data-bg="light" data-i18n="bg_light"></button>
+                <button data-bg="dark" data-i18n="bg_dark"></button>
+              </span>
+              <span class="seg small" id="zoomSeg">
+                <button data-zoom="fit">Fit</button>
+                <button data-zoom="1">1×</button>
+                <button data-zoom="2">2×</button>
+                <button data-zoom="4">4×</button>
+              </span>
+              <label class="check"><input type="checkbox" id="wire" /> <span data-i18n="wire"></span></label>
+            </span>
+          </h2>
+          <div class="stage bg-checker" id="stage">
+            <div class="stage-inner" id="view"></div>
+            <div class="selbox" id="selbox" hidden></div>
+          </div>
+          <p class="hint" data-i18n="clickHint"></p>
+        </section>
+      </div>
+
+      <div class="studio lower">
+        <section class="box" id="inspector">
+          <h2 class="box-title"><span data-i18n="inspector"></span><span class="pill" id="selTag"></span></h2>
+          <div id="attrs"><p class="hint" data-i18n="noSel"></p></div>
+        </section>
+        <section class="box">
+          <h2 class="box-title"><span data-i18n="colors"></span><span class="pill" id="colorCount"></span></h2>
+          <div class="colors" id="colors"></div>
+          <p class="hint" data-i18n="colorsHint"></p>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <a href="../index.html">← ToolVault</a><span>·</span><span>SVG Studio v1.0</span><span>·</span
+        ><span data-i18n="local"></span><span>·</span><span id="tv-year"></span>
+      </footer>
+    </div>
+
+    <div class="dropzone-overlay" id="dropOverlay" hidden><span data-i18n="dropHere"></span></div>
+    <script src="svg.js?v=3.6"></script>
+  </body>
+</html>

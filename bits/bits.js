@@ -41,6 +41,52 @@
       m_arith: 'Rechnen',
       m_logic: 'Logik',
       m_tc: 'Zweierkomplement',
+      m_fp: 'IEEE 754',
+      fp_enc: 'Dezimal → Bits',
+      fp_dec: 'Bits → Dezimal',
+      fp_in: 'Dezimalzahl (auch 1e-7, Infinity, NaN)',
+      fp_inBits: 'Bitmuster (0x… Hex oder binär)',
+      fp_ex: 'Beispiele',
+      fp_hint: 'Bits im Raster anklicken zum Umschalten.',
+      e_float: 'Keine gültige Zahl – z. B. 0.1, -13.25, 6.02e23, Infinity, NaN.',
+      fp_sign: 'Vorzeichen',
+      fp_exp: 'Exponent',
+      fp_man: 'Mantisse',
+      fp_bias: 'Bias',
+      fp_stored: 'Gespeicherter Wert (exakt)',
+      fp_short: 'Kürzeste Schreibweise',
+      fp_input: 'Eingabe',
+      fp_err: 'Rundungsfehler',
+      fp_rel: 'relativ',
+      fp_exactYes: 'exakt darstellbar – kein Fehler',
+      fp_prev: 'Vorherige Zahl',
+      fp_next: 'Nächste Zahl',
+      fp_ulp: 'Abstand (1 ULP)',
+      fp_cls: { normal: 'normalisiert', sub: 'subnormal (denormalisiert)', zero: 'Null', inf: 'Unendlich', nan: 'NaN (keine Zahl)' },
+      fp_overflow: 'Zu groß für dieses Format → Unendlich.',
+      fp_underflow: 'Zu klein für dieses Format → auf 0 gerundet.',
+      fp_intro: (w, name, E, M, bias) =>
+        `<b>IEEE 754 ${name}</b> (${w} Bit): <b>1 Vorzeichenbit</b>, <b>${E} Exponentenbits</b> und <b>${M} Mantissenbits</b>. Wert = (−1)${sup('V')} × 1,Mantisse × 2${sup('Exponent − ' + bias)}. Der Bias ${bias} sorgt dafür, dass der Exponent ohne eigenes Vorzeichen gespeichert werden kann.`,
+      fp_s: (neg) => (neg ? 'Die Zahl ist negativ → Vorzeichenbit <b>1</b>.' : 'Die Zahl ist positiv → Vorzeichenbit <b>0</b>.'),
+      fp_bin: 'Den Betrag ins Binärsystem umrechnen – Ganzzahlteil durch Teilen, Nachkommateil durch Malnehmen mit 2 (siehe Modus „Umrechnen“).',
+      fp_norm: (e) =>
+        `<b>Normalisieren:</b> Das Komma so verschieben, dass genau eine 1 davor steht. Dafür ${Math.abs(e)} ${s(Math.abs(e), 'Stelle', 'Stellen')} nach ${e >= 0 ? 'links' : 'rechts'} → Exponent <b>${e}</b>.`,
+      fp_sub: (e, emin) => `Die Zahl ist so klein, dass der Exponent ${e} unter das Minimum ${emin} fällt. Dann wird sie <b>subnormal</b> gespeichert: Exponent bleibt ${emin}, und vor dem Komma steht eine 0 statt einer 1.`,
+      fp_expStep: (e, bias, E, ef) => `<b>Exponent speichern:</b> ${e} + Bias ${bias} = <b>${ef}</b> → binär mit ${E} Bit.`,
+      fp_expSub: (E) => `Bei subnormalen Zahlen sind alle ${E} Exponentenbits 0.`,
+      fp_manStep: (M) => `<b>Mantisse:</b> Die führende 1 wird nicht gespeichert (sie ist immer da). Gespeichert werden die nächsten <b>${M} Bits</b> nach dem Komma.`,
+      fp_round: (up, tie) =>
+        `Es gibt mehr Bits, als hineinpassen → <b>runden</b> (zum nächsten Wert, bei Gleichstand zur geraden Zahl). ${tie ? 'Genau in der Mitte → ' : ''}${up ? 'Es wird <b>aufgerundet</b>.' : 'Es wird <b>abgerundet</b>.'}`,
+      fp_noRound: 'Alle Bits passen hinein – keine Rundung nötig.',
+      fp_done: 'Alles zusammengesetzt: Vorzeichen | Exponent | Mantisse.',
+      fp_check: (st, err) => `Gespeichert ist genau ${st}. ${err}`,
+      fp_dIntro: (w, name, E, M) => `<b>Bitmuster lesen</b> (${name}, ${w} Bit): erst in Vorzeichen (1), Exponent (${E}) und Mantisse (${M}) aufteilen.`,
+      fp_dExp: (ef, bias, e) => `Exponentenbits = ${ef}, minus Bias ${bias} → Exponent <b>${e}</b>.`,
+      fp_dExpSub: (emin) => `Alle Exponentenbits sind 0 → <b>subnormal</b>: Exponent ${emin}, vor dem Komma steht 0.`,
+      fp_dSpecial: (cls) => (cls === 'inf' ? 'Alle Exponentenbits sind 1 und die Mantisse ist 0 → <b>Unendlich</b>.' : 'Alle Exponentenbits sind 1 und die Mantisse ist nicht 0 → <b>NaN</b> (Not a Number), z. B. das Ergebnis von 0/0.'),
+      fp_dZero: 'Exponent und Mantisse sind 0 → die Zahl ist <b>0</b> (mit Vorzeichen: +0 oder −0).',
+      fp_dMan: (lead) => `<b>Signifikand:</b> ${lead},Mantisse – jedes gesetzte Bit k nach dem Komma zählt 2${sup('−k')}.`,
+      fp_dVal: 'Alles zusammen: (−1)^V × Signifikand × 2^Exponent.',
       tc_enc: 'Dezimal → Bits',
       tc_dec: 'Bits → Dezimal',
       tc_inDec: 'Dezimalzahl (auch negativ)',
@@ -220,6 +266,52 @@
       m_arith: 'Arithmetic',
       m_logic: 'Logic',
       m_tc: "Two's complement",
+      m_fp: 'IEEE 754',
+      fp_enc: 'Decimal → bits',
+      fp_dec: 'Bits → decimal',
+      fp_in: 'Decimal number (also 1e-7, Infinity, NaN)',
+      fp_inBits: 'Bit pattern (0x… hex or binary)',
+      fp_ex: 'Examples',
+      fp_hint: 'Click bits in the grid to toggle them.',
+      e_float: 'Not a valid number – e.g. 0.1, -13.25, 6.02e23, Infinity, NaN.',
+      fp_sign: 'Sign',
+      fp_exp: 'Exponent',
+      fp_man: 'Mantissa',
+      fp_bias: 'Bias',
+      fp_stored: 'Stored value (exact)',
+      fp_short: 'Shortest form',
+      fp_input: 'Input',
+      fp_err: 'Rounding error',
+      fp_rel: 'relative',
+      fp_exactYes: 'exactly representable – no error',
+      fp_prev: 'Previous number',
+      fp_next: 'Next number',
+      fp_ulp: 'Gap (1 ULP)',
+      fp_cls: { normal: 'normalised', sub: 'subnormal (denormalised)', zero: 'zero', inf: 'infinity', nan: 'NaN (not a number)' },
+      fp_overflow: 'Too large for this format → infinity.',
+      fp_underflow: 'Too small for this format → rounded to 0.',
+      fp_intro: (w, name, E, M, bias) =>
+        `<b>IEEE 754 ${name}</b> (${w} bit): <b>1 sign bit</b>, <b>${E} exponent bits</b> and <b>${M} mantissa bits</b>. Value = (−1)${sup('s')} × 1.mantissa × 2${sup('exponent − ' + bias)}. The bias ${bias} lets the exponent be stored without a sign of its own.`,
+      fp_s: (neg) => (neg ? 'The number is negative → sign bit <b>1</b>.' : 'The number is positive → sign bit <b>0</b>.'),
+      fp_bin: 'Convert the absolute value to binary – integer part by dividing, fractional part by multiplying by 2 (see "Convert" mode).',
+      fp_norm: (e) =>
+        `<b>Normalise:</b> move the point so that exactly one 1 is in front of it. That is ${Math.abs(e)} ${s(Math.abs(e), 'place', 'places')} to the ${e >= 0 ? 'left' : 'right'} → exponent <b>${e}</b>.`,
+      fp_sub: (e, emin) => `The number is so small that the exponent ${e} falls below the minimum ${emin}. It is then stored as <b>subnormal</b>: the exponent stays ${emin} and there is a 0 instead of a 1 before the point.`,
+      fp_expStep: (e, bias, E, ef) => `<b>Store the exponent:</b> ${e} + bias ${bias} = <b>${ef}</b> → binary with ${E} bits.`,
+      fp_expSub: (E) => `For subnormal numbers all ${E} exponent bits are 0.`,
+      fp_manStep: (M) => `<b>Mantissa:</b> the leading 1 is not stored (it is always there). The next <b>${M} bits</b> after the point are stored.`,
+      fp_round: (up, tie) =>
+        `There are more bits than fit → <b>round</b> (to nearest, ties to even). ${tie ? 'Exactly halfway → ' : ''}${up ? 'It is <b>rounded up</b>.' : 'It is <b>rounded down</b>.'}`,
+      fp_noRound: 'All bits fit – no rounding needed.',
+      fp_done: 'Everything put together: sign | exponent | mantissa.',
+      fp_check: (st, err) => `Exactly ${st} is stored. ${err}`,
+      fp_dIntro: (w, name, E, M) => `<b>Reading a bit pattern</b> (${name}, ${w} bit): first split it into sign (1), exponent (${E}) and mantissa (${M}).`,
+      fp_dExp: (ef, bias, e) => `Exponent bits = ${ef}, minus bias ${bias} → exponent <b>${e}</b>.`,
+      fp_dExpSub: (emin) => `All exponent bits are 0 → <b>subnormal</b>: exponent ${emin}, 0 before the point.`,
+      fp_dSpecial: (cls) => (cls === 'inf' ? 'All exponent bits are 1 and the mantissa is 0 → <b>infinity</b>.' : 'All exponent bits are 1 and the mantissa is not 0 → <b>NaN</b> (not a number), e.g. the result of 0/0.'),
+      fp_dZero: 'Exponent and mantissa are 0 → the number is <b>0</b> (with a sign: +0 or −0).',
+      fp_dMan: (lead) => `<b>Significand:</b> ${lead}.mantissa – every set bit k after the point counts 2${sup('−k')}.`,
+      fp_dVal: 'All together: (−1)^s × significand × 2^exponent.',
       tc_enc: 'Decimal → bits',
       tc_dec: 'Bits → decimal',
       tc_inDec: 'Decimal number (negative too)',
@@ -1125,6 +1217,236 @@
   }
   // #endregion
 
+  // #region IEEE 754: exakt mit BigInt-Brüchen, Rundung „nearest, ties to even“
+  const FMT = { 16: { E: 5, M: 10, name: 'half' }, 32: { E: 8, M: 23, name: 'float' }, 64: { E: 11, M: 52, name: 'double' } };
+  const pow2 = (k) => 1n << BigInt(k);
+  const blen = (x) => (x === 0n ? 0 : x.toString(2).length);
+  const fpBias = (w) => (1 << (FMT[w].E - 1)) - 1;
+  /** Dezimalzahl (auch 1e-7, Infinity, NaN) → exakter Bruch n/d */
+  function parseDec(raw) {
+    let str = String(raw).trim().replace(/[\s_'’]/g, '').replace(',', '.').toLowerCase();
+    if (!str) return { empty: true };
+    let neg = false;
+    if (str[0] === '-' || str[0] === '−') {
+      neg = true;
+      str = str.slice(1);
+    } else if (str[0] === '+') str = str.slice(1);
+    if (/^(inf|infinity|∞)$/.test(str)) return { neg, special: 'inf' };
+    if (str === 'nan') return { neg, special: 'nan' };
+    const m = str.match(/^(\d*)(?:\.(\d*))?(?:e([+-]?\d+))?$/);
+    if (!m || (!m[1] && !m[2]) || (m[3] && Math.abs(+m[3]) > 5000)) return { error: t('e_float') };
+    const fp = m[2] || '';
+    let n = BigInt((m[1] || '') + fp || '0');
+    let d = 10n ** BigInt(fp.length);
+    const ex = m[3] ? +m[3] : 0;
+    if (ex > 0) n *= 10n ** BigInt(ex);
+    else if (ex < 0) d *= 10n ** BigInt(-ex);
+    const g = gcd(n, d);
+    return { neg, n: n / g, d: d / g };
+  }
+  /** Bruch → IEEE-Felder. Liefert auch die Zwischenwerte für den Rechenweg. */
+  function fpEncode(p, w) {
+    const { E, M } = FMT[w];
+    const bias = fpBias(w);
+    const emin = 1 - bias;
+    const all = (1 << E) - 1;
+    const sg = p.neg ? 1 : 0;
+    if (p.special === 'nan') return { s: 0, ef: all, mf: pow2(M - 1), cls: 'nan' };
+    if (p.special === 'inf') return { s: sg, ef: all, mf: 0n, cls: 'inf' };
+    if (p.n === 0n) return { s: sg, ef: 0, mf: 0n, cls: 'zero', exact: true };
+    const { n, d } = p;
+    let e = blen(n) - blen(d);
+    if (e >= 0 ? n < d << BigInt(e) : n << BigInt(-e) < d) e--;
+    const ee = Math.max(e, emin);
+    const sh = M - ee; // Wert × 2^sh = Signifikand als ganze Zahl
+    const num = sh >= 0 ? n << BigInt(sh) : n;
+    const den = sh >= 0 ? d : d << BigInt(-sh);
+    let q = num / den;
+    const r = num % den;
+    const tie = 2n * r === den;
+    const up = 2n * r > den || (tie && (q & 1n) === 1n);
+    if (up) q += 1n;
+    let ef;
+    let eFinal = ee;
+    if (q === pow2(M + 1)) {
+      q >>= 1n;
+      eFinal++;
+    }
+    if (eFinal > bias) return { s: sg, ef: all, mf: 0n, cls: 'inf', overflow: true, e };
+    let mf = q;
+    if (q >= pow2(M)) {
+      ef = eFinal + bias;
+      mf = q - pow2(M);
+    } else ef = 0;
+    const cls = ef ? 'normal' : mf ? 'sub' : 'zero';
+    return { s: sg, ef, mf, cls, exact: r === 0n, up, tie, e, ee, underflow: cls === 'zero' };
+  }
+  const fpPack = (f, w) => (BigInt(f.s) << BigInt(w - 1)) | (BigInt(f.ef) << BigInt(FMT[w].M)) | f.mf;
+  /** Bitmuster → Felder und exakter Wert n/d */
+  function fpDecode(u, w) {
+    const { E, M } = FMT[w];
+    const bias = fpBias(w);
+    const all = (1 << E) - 1;
+    const sg = Number((u >> BigInt(w - 1)) & 1n);
+    const ef = Number((u >> BigInt(M)) & BigInt(all));
+    const mf = u & (pow2(M) - 1n);
+    if (ef === all) return { s: sg, ef, mf, cls: mf ? 'nan' : 'inf' };
+    const e = ef ? ef - bias : 1 - bias;
+    const sig = ef ? pow2(M) + mf : mf;
+    const k = e - M;
+    let n = k >= 0 ? sig << BigInt(k) : sig;
+    let d = k >= 0 ? 1n : pow2(-k);
+    const g = gcd(n, d) || 1n;
+    return { s: sg, ef, mf, cls: ef ? 'normal' : mf ? 'sub' : 'zero', n: n / g, d: d / g, e, sig };
+  }
+  /** exakter Bruch → JS-Number (über das double-Bitmuster, keine Rundungsfallen) */
+  function toNum(n, d, neg) {
+    const dv = new DataView(new ArrayBuffer(8));
+    dv.setBigUint64(0, fpPack(fpEncode({ n, d, neg }, 64), 64));
+    return dv.getFloat64(0);
+  }
+  /** exakte Dezimaldarstellung (ein Zweierbruch endet immer), lange Werte gekürzt */
+  function fpExact(dc, max = 70) {
+    if (dc.cls === 'nan') return 'NaN';
+    if (dc.cls === 'inf') return (dc.s ? '−' : '') + '∞';
+    const ip = dc.n / dc.d;
+    const f = fracDigits(dc.n % dc.d, dc.d, 10, 1200);
+    let str = ip.toString() + (f.s ? '.' + f.s : '');
+    const full = str.length;
+    if (str.length > max) str = str.slice(0, max) + '…';
+    return { text: (dc.s ? '−' : '') + str, len: full, cut: full > max };
+  }
+  /** kürzeste Dezimalzahl, die beim Einlesen genau dieses Bitmuster ergibt */
+  function fpShortest(u, w) {
+    const dc = fpDecode(u, w);
+    if (dc.cls === 'nan') return 'NaN';
+    if (dc.cls === 'inf') return (dc.s ? '-' : '') + 'Infinity';
+    if (dc.cls === 'zero') return dc.s ? '-0' : '0';
+    const x = toNum(dc.n, dc.d, !!dc.s);
+    for (let p = 1; p <= 17; p++) {
+      const str = x.toPrecision(p);
+      if (fpPack(fpEncode(parseDec(str), w), w) === u) return String(Number(str));
+    }
+    return String(x);
+  }
+  const sci = (n, d) => toNum(n, d, false).toExponential(3).replace('e+', 'e');
+  // Bitleiste: Vorzeichen | Exponent | Mantisse; fill = welche Felder schon sichtbar sind
+  function fpStrip(u, w, o = {}) {
+    const { E } = FMT[w];
+    const bits = u.toString(2).padStart(w, '0');
+    const fields = [
+      ['fs', 0, 1, t('fp_sign')],
+      ['fe', 1, 1 + E, t('fp_exp')],
+      ['fm', 1 + E, w, t('fp_man')],
+    ];
+    const tag = o.click ? 'button' : 'span';
+    return `<div class="fp ${o.cls || ''}">${fields
+      .map(([f, a, b, lab]) => {
+        const shown = !o.fill || o.fill.includes(f);
+        const cells = bits
+          .slice(a, b)
+          .split('')
+          .map((bit, i) => `<${tag} ${tag === 'button' ? 'type="button"' : ''} class="fbit ${shown && bit === '1' ? 'one' : ''} ${shown ? '' : 'todo'}" data-k="${w - 1 - (a + i)}" title="Bit ${w - 1 - (a + i)}">${shown ? bit : '·'}</${tag}>`)
+          .join('');
+        return `<div class="fpf ${f} ${o.hl === f ? 'hl' : ''} ${o.fresh === f ? 'fresh' : ''}"><span class="fpl">${lab} · ${b - a}</span><div class="fpb">${cells}</div></div>`;
+      })
+      .join('')}</div>`;
+  }
+  const hexOf = (u, w) => '0x' + u.toString(16).toUpperCase().padStart(w / 4, '0');
+  function genFloat(r) {
+    const { w, u } = r;
+    const { E, M, name } = FMT[w];
+    const bias = fpBias(w);
+    const emin = 1 - bias;
+    const dc = fpDecode(u, w);
+    const steps = [];
+    const ex = fpExact(dc);
+    const exText = typeof ex === 'string' ? ex : ex.text;
+    if (r.dir === 'enc') {
+      const p = r.p;
+      const f = r.enc;
+      steps.push({ html: board(fpStrip(u, w, { fill: [] })), text: L().fp_intro(w, name, E, M, bias) });
+      steps.push({ html: board(fpStrip(u, w, { fill: ['fs'], hl: 'fs', fresh: 'fs' })), text: L().fp_s(!!f.s) });
+      if (p.special || p.n === 0n || f.overflow) {
+        const txt = p.special === 'nan' ? L().fp_dSpecial('nan') : p.special === 'inf' || f.overflow ? (f.overflow ? L().fp_overflow + ' ' : '') + L().fp_dSpecial('inf') : L().fp_dZero;
+        steps.push({ html: board(fpStrip(u, w, { fill: ['fs', 'fe', 'fm'], fresh: 'fe' })), text: txt });
+      } else {
+        const { n, d } = p;
+        const ipart = n / d;
+        const need = f.e >= 0 ? Math.max(0, M + 4 - (f.e + 1)) : -f.e + M + 4;
+        const fd = fracDigits(n % d, d, 2, Math.min(need, 160));
+        const binHtml = realHtml(ipart, fd, 2, false);
+        steps.push({ html: board(`<div class="sum big fresh">${rnum(realHtml(ipart, fracDigits(n % d, d, 10, 30), 10, false), 10)} = ${rnum(binHtml, 2)}</div>`), text: L().fp_bin });
+        // normalisierte Form 1.xxx × 2^e (bzw. 0.xxx × 2^emin)
+        const sub = f.e < emin;
+        const ee = sub ? emin : f.e;
+        const sh = M + 3 - ee;
+        const g = sh >= 0 ? (n << BigInt(sh)) / d : n / (d << BigInt(-sh));
+        const sticky = (sh >= 0 ? (n << BigInt(sh)) % d : n % (d << BigInt(-sh))) !== 0n;
+        const gb = g.toString(2).padStart(M + 4, '0');
+        const lead = gb[0];
+        const mant = gb.slice(1, M + 1);
+        const rest = gb.slice(M + 1) + (sticky ? '…' : '');
+        const normHtml = `<span class="fpn"><b>${lead}</b>,<span class="m">${mant}</span><span class="x">${rest}</span> × 2${sup(ee)}</span>`;
+        steps.push({ html: board(`<div class="sum big fresh">${normHtml}</div>`), text: sub ? L().fp_sub(f.e, emin) : L().fp_norm(f.e) });
+        steps.push({
+          html: board(fpStrip(u, w, { fill: ['fs', 'fe'], hl: 'fe', fresh: 'fe' }) + `<div class="sum">${sub ? '0' : `${ee} + ${bias} = ${f.ef}`} → ${num(f.ef.toString(2).padStart(E, '0'), 2)}</div>`),
+          text: sub ? L().fp_expSub(E) : L().fp_expStep(ee, bias, E, f.ef),
+        });
+        steps.push({ html: board(`<div class="sum big">${normHtml}</div>`), text: L().fp_manStep(M) + ' ' + (f.exact ? L().fp_noRound : L().fp_round(f.up, f.tie)) });
+        steps.push({ html: board(fpStrip(u, w, { fill: ['fs', 'fe', 'fm'], hl: 'fm', fresh: 'fm' })), text: f.underflow ? L().fp_underflow : L().fp_done });
+      }
+      const finite = dc.cls !== 'inf' && dc.cls !== 'nan';
+      const err = r.p.special || !finite ? '' : r.enc.exact ? L().fp_exactYes : `${L().fp_err}: ${sci(...absDiff(r.p, dc))}`;
+      steps.push({
+        html: board(fpStrip(u, w, { fill: ['fs', 'fe', 'fm'] }) + `<div class="sum big fresh">${hexOf(u, w)}</div><div class="sum">${t('fp_stored')}: <b>${esc(exText)}</b></div>`),
+        text: L().fp_check(`<b>${esc(fpShortest(u, w))}</b>`, err),
+        result: u,
+      });
+      return steps;
+    }
+    // Bits → Dezimal
+    steps.push({ html: board(fpStrip(u, w)), text: L().fp_dIntro(w, name, E, M) });
+    steps.push({ html: board(fpStrip(u, w, { hl: 'fs' })), text: L().fp_s(!!dc.s) });
+    if (dc.cls === 'inf' || dc.cls === 'nan') {
+      steps.push({ html: board(fpStrip(u, w, { hl: 'fe' })), text: L().fp_dSpecial(dc.cls), result: u });
+      return steps;
+    }
+    if (dc.cls === 'zero') {
+      steps.push({ html: board(fpStrip(u, w, { hl: 'fe' }) + `<div class="sum big fresh">${dc.s ? '−0' : '0'}</div>`), text: L().fp_dZero, result: u });
+      return steps;
+    }
+    steps.push({
+      html: board(fpStrip(u, w, { hl: 'fe' }) + `<div class="sum fresh">${num(dc.ef.toString(2).padStart(E, '0'), 2)} = ${dc.ef}${dc.ef ? ` − ${bias} = <b>${dc.e}</b>` : ''}</div>`),
+      text: dc.ef ? L().fp_dExp(dc.ef, bias, dc.e) : L().fp_dExpSub(emin),
+    });
+    const lead = dc.ef ? '1' : '0';
+    const mb = dc.mf.toString(2).padStart(M, '0');
+    const set = [];
+    for (let k = 1; k <= M; k++) if (mb[k - 1] === '1') set.push(k);
+    const terms = set
+      .slice(0, 8)
+      .map((k) => `2${sup('−' + k)}`)
+      .join(' + ');
+    const sigVal = fpExact({ s: 0, cls: 'normal', n: dc.sig, d: pow2(M) });
+    steps.push({
+      html: board(fpStrip(u, w, { hl: 'fm' }) + `<div class="sum fresh">${lead}${terms ? ' + ' + terms : ''}${set.length > 8 ? ' + …' : ''} = <b>${esc(sigVal.text)}</b></div>`),
+      text: L().fp_dMan(lead),
+    });
+    steps.push({
+      html: board(`<div class="sum big fresh">${dc.s ? '−' : '+'}${esc(sigVal.text)} × 2${sup(dc.e)} = ${esc(exText)}</div><div class="sum">${t('fp_short')}: <b>${esc(fpShortest(u, w))}</b></div>`),
+      text: L().fp_dVal,
+      result: u,
+    });
+    return steps;
+  }
+  /** |Eingabe − gespeicherter Wert| als Bruch [n, d] */
+  function absDiff(p, dc) {
+    const n = p.n * dc.d - dc.n * p.d;
+    return [n < 0n ? -n : n, p.d * dc.d];
+  }
+  // #endregion
+
   // #region Rechner (sofort)
   function calcLogic(a, b, op, w, shift) {
     const A = BigInt.asUintN(w, a);
@@ -1157,6 +1479,7 @@
     arith: { a: '1011', b: '110', base: 2, op: '+' },
     logic: { a: '1100 1010', b: '1010 0110', base: 2, op: 'AND', width: 'auto', shift: 2 },
     tc: { dir: 'enc', input: '-42', bits: '1101 0110', width: 8 },
+    fp: { dir: 'enc', input: '0.1', bits: '0x3DCCCCCD', width: 32 },
   };
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
@@ -1187,6 +1510,14 @@
         <span class="seg opseg" id="opSeg">${['+', '-', '*', '/'].map((o) => `<button type="button" data-op="${o}" aria-selected="${c.op === o}">${ASYM[o]}</button>`).join('')}</span>
         <label class="field grow"><span>B</span><input type="text" id="aB" spellcheck="false" autocomplete="off" value="${esc(c.b)}"></label></div>
         <div class="inrow">${baseControl(c, 'base', t('calcBase'))}</div><p class="hint">${t('intOnly')}</p><div class="msg bad" id="err"></div>`;
+    } else if (S.mode === 'fp') {
+      const c = S.fp;
+      const enc = c.dir === 'enc';
+      el.innerHTML = `<div class="inrow"><span class="seg small" id="fdirSeg"><button type="button" data-fdir="enc" aria-selected="${enc}">${t('fp_enc')}</button><button type="button" data-fdir="dec" aria-selected="${!enc}">${t('fp_dec')}</button></span>
+        <span class="seg small" id="fwSeg">${[16, 32, 64].map((w) => `<button type="button" data-fw="${w}" aria-selected="${c.width === w}">${w} · ${FMT[w].name}</button>`).join('')}</span></div>
+        <div class="inrow"><label class="field grow"><span>${enc ? t('fp_in') : t('fp_inBits')}</span><input type="text" id="${enc ? 'fIn' : 'fBits'}" spellcheck="false" autocomplete="off" value="${esc(enc ? c.input : c.bits)}"></label></div>
+        ${enc ? `<div class="row fex"><span class="hint" style="margin:0">${t('fp_ex')}:</span>${['0.1', '-13.25', '0.333333333', '6.02e23', '1e-40', '65504', 'Infinity', 'NaN'].map((x) => `<button type="button" class="btn sm" data-fex="${x}">${x}</button>`).join('')}</div>` : ''}
+        <div class="msg bad" id="err"></div>`;
     } else if (S.mode === 'tc') {
       const c = S.tc;
       const enc = c.dir === 'enc';
@@ -1228,6 +1559,23 @@
       if (c.op === '/' && b.value === 0n) return err(t('e_div0'));
       const r = { '+': a.value + b.value, '-': a.value - b.value, '*': a.value * b.value, '/': b.value ? a.value / b.value : 0n }[c.op];
       return { kind: 'arith', a: a.value, b: b.value, op: c.op, base: c.base, r, rem: c.op === '/' ? a.value % b.value : null };
+    }
+    if (S.mode === 'fp') {
+      const c = S.fp;
+      const w = c.width;
+      if (c.dir === 'enc') {
+        const p = parseDec(c.input);
+        if (p.empty) return err(t('e_empty'));
+        if (p.error) return err(p.error);
+        const enc = fpEncode(p, w);
+        return { kind: 'fp', dir: 'enc', w, p, enc, u: fpPack(enc, w) };
+      }
+      const p = parse(c.bits, 2);
+      if (p.empty) return err(t('e_empty'));
+      if (p.error) return err(p.error);
+      if (p.value < 0n) return err(t('e_digit', '-', 2));
+      if (blen(p.value) > w) return err(t('e_long', w));
+      return { kind: 'fp', dir: 'dec', w, u: p.value };
     }
     if (S.mode === 'tc') {
       const c = S.tc;
@@ -1323,6 +1671,44 @@
       const dec = r.base === 10 ? '' : `<div class="expr small">${nb(r.a, 10)} ${ASYM[r.op]} ${nb(r.b, 10)} = ${nb(r.r, 10)}${r.rem !== null ? ` <span class="muted">${t('remainder')}</span> ${nb(r.rem, 10)}` : ''}</div>`;
       q.innerHTML = `<div class="box"><h2 class="box-title"><span>${r.op === '/' ? t('quotient') : t('result')}</span>${learnBtn}</h2><div class="expr">${expr}</div>${dec}${outRows(r.r, r.base)}</div>
         ${r.rem !== null ? `<div class="box"><h2 class="box-title"><span>${t('remainder')}</span></h2>${outRows(r.rem, r.base)}</div>` : ''}`;
+    } else if (r.kind === 'fp') {
+      const { w, u } = r;
+      const { E, M, name } = FMT[w];
+      const bias = fpBias(w);
+      const dc = fpDecode(u, w);
+      const ex = fpExact(dc);
+      const exText = typeof ex === 'string' ? ex : ex.text;
+      const short = fpShortest(u, w);
+      const orow = (label, val, copy, cls = '') =>
+        `<div class="out-row ${cls}"><span class="ob">${label}</span><code class="ov">${val}</code><span class="oc"></span>${copy !== null ? `<button class="btn sm" data-copyv="${esc(copy)}">${t('copy')}</button>` : '<span></span>'}</div>`;
+      const special = dc.cls === 'inf' || dc.cls === 'nan';
+      const cards = `<div class="fpcards">
+        <div class="fpc fs"><span class="fpl">${t('fp_sign')}</span><b>${dc.s}</b><span>${dc.s ? '−' : '+'}</span></div>
+        <div class="fpc fe"><span class="fpl">${t('fp_exp')}</span><b>${dc.ef}</b><span>${special ? L().fp_cls[dc.cls] : dc.ef ? `${dc.ef} − ${bias} = ${dc.e}` : `subnormal → ${1 - bias}`}</span></div>
+        <div class="fpc fm"><span class="fpl">${t('fp_man')}</span><b>${dc.ef || dc.mf ? (dc.ef ? '1' : '0') + ',' : ''}${dc.mf.toString(2).padStart(M, '0').replace(/0+$/, '') || '0'}</b><span>${special ? '' : esc(fpExact({ s: 0, cls: 'normal', n: dc.sig || 0n, d: pow2(M) }).text || '0')}</span></div></div>`;
+      let rows = orow(t('fp_short'), esc(short), short, 'on') + orow(t('fp_stored'), esc(exText) + (ex.cut ? ` <span class="muted">(${ex.len})</span>` : ''), typeof ex === 'string' ? ex : ex.text.replace('…', ''));
+      if (r.dir === 'enc' && !r.p.special && !special) {
+        const [dn, dd] = absDiff(r.p, dc);
+        rows += orow(t('fp_err'), dn === 0n ? t('fp_exactYes') : `${sci(dn, dd)} <span class="muted">· ${t('fp_rel')} ${r.p.n ? sci(dn * r.p.d, dd * r.p.n) : '—'}</span>`, null);
+      }
+      rows += orow('Hex', hexOf(u, w), hexOf(u, w)) + orow('Bin', group4(u.toString(2).padStart(w, '0')), u.toString(2).padStart(w, '0'));
+      if (!special) {
+        const nb2 = (x) => (x >= 0n && x < pow2(w) ? fpShortest(x, w) : '—');
+        const mag = u & (pow2(w - 1) - 1n);
+        const sbit = u & pow2(w - 1);
+        const nxt = mag + 1n < (BigInt((1 << E) - 1) << BigInt(M)) ? (mag + 1n) | sbit : null;
+        const prv = mag > 0n ? (mag - 1n) | sbit : null;
+        rows += orow(`${t('fp_prev')} / ${t('fp_next')}`, `${prv !== null ? esc(nb2(prv)) : '—'} · <b>${esc(short)}</b> · ${nxt !== null ? esc(nb2(nxt)) : '∞'}`, null);
+        if (nxt !== null) {
+          const a = fpDecode(nxt, w);
+          const [gn, gd] = absDiff({ n: a.n, d: a.d }, dc);
+          rows += orow(t('fp_ulp'), sci(gn, gd), null);
+        }
+      }
+      q.innerHTML = `<div class="box"><h2 class="box-title"><span>IEEE 754 · ${name} · ${w} Bit · ${L().fp_cls[dc.cls]}</span>${learnBtn}</h2>
+        ${fpStrip(u, w, { click: true })}<p class="hint">${t('fp_hint')}</p>${cards}
+        <div class="expr small">(−1)${sup(dc.s)} × ${dc.ef ? '1' : '0'},${special ? '…' : dc.mf.toString(2).padStart(M, '0').replace(/0+$/, '') || '0'}₂ × 2${sup(special ? '…' : dc.e)} = ${esc(short)}</div>
+        <div class="outs fpouts">${rows}</div></div>`;
     } else if (r.kind === 'tc') {
       const { w, v, u } = r;
       const bits = bitsOf(u, w);
@@ -1374,12 +1760,14 @@
     if (r.kind === 'convert') return r.frac ? genConvertReal(r) : genConvert(r.v, r.from, r.to);
     if (r.kind === 'arith') return genArith(r.a, r.op, r.b, r.base);
     if (r.kind === 'tc') return genTwos(r);
+    if (r.kind === 'fp') return genFloat(r);
     return genLogic(r.a, r.b, r.op, r.w, r.shift);
   }
   function taskLine(r) {
     if (r.kind === 'convert' && r.frac) return `${rnum(realHtml(r.v, fracDigits(r.frac.n, r.frac.d, r.from), r.from, r.frac.neg), r.from)} → ${num('?', r.to)}`;
     if (r.kind === 'convert') return `${nb(r.v, r.from)} → ${num('?', r.to)}`;
     if (r.kind === 'arith') return `${nb(r.a, r.base)} ${ASYM[r.op]} ${nb(r.b, r.base)} = ?`;
+    if (r.kind === 'fp') return r.dir === 'enc' ? `${esc(S.fp.input)} → IEEE 754 ${FMT[r.w].name}` : `${hexOf(r.u, r.w)} → ${num('?', 10)}`;
     if (r.kind === 'tc') return r.dir === 'enc' ? `${nb(r.v, 10)} → ${r.w} Bit` : `${num(bitsOf(r.u, r.w), 2)} → ${num('?', 10)}`;
     if (r.op === 'NOT') return `NOT ${nb(BigInt.asUintN(r.w, r.a), 2)}`;
     if (r.op === 'SHL' || r.op === 'SHR') return `${nb(BigInt.asUintN(r.w, r.a), 2)} ${LSYM[r.op]} ${r.shift}`;
@@ -1484,10 +1872,10 @@
     stop();
     full();
   });
-  const cur = () => ({ convert: S.conv, arith: S.arith, logic: S.logic, tc: S.tc })[S.mode];
+  const cur = () => ({ convert: S.conv, arith: S.arith, logic: S.logic, tc: S.tc, fp: S.fp })[S.mode];
   $('#inputs').addEventListener('input', (e) => {
     const id = e.target.id;
-    const map = { cIn: ['conv', 'input'], aA: ['arith', 'a'], aB: ['arith', 'b'], lA: ['logic', 'a'], lB: ['logic', 'b'], lS: ['logic', 'shift'], tIn: ['tc', 'input'], tBits: ['tc', 'bits'] };
+    const map = { cIn: ['conv', 'input'], aA: ['arith', 'a'], aB: ['arith', 'b'], lA: ['logic', 'a'], lB: ['logic', 'b'], lS: ['logic', 'shift'], tIn: ['tc', 'input'], tBits: ['tc', 'bits'], fIn: ['fp', 'input'], fBits: ['fp', 'bits'] };
     if (map[id]) {
       S[map[id][0]][map[id][1]] = e.target.value;
       return later();
@@ -1526,6 +1914,29 @@
     const op = e.target.closest('[data-op]');
     if (op) {
       cur().op = op.dataset.op;
+      return full();
+    }
+    const fdir = e.target.closest('[data-fdir]');
+    if (fdir) {
+      const r = evaluate();
+      S.fp.dir = fdir.dataset.fdir;
+      if (r.kind === 'fp') {
+        S.fp.bits = hexOf(r.u, r.w);
+        S.fp.input = fpShortest(r.u, r.w);
+      }
+      return full();
+    }
+    const fw = e.target.closest('[data-fw]');
+    if (fw) {
+      const r = evaluate();
+      S.fp.width = +fw.dataset.fw;
+      // Bitmuster passt nicht mehr → über die Zahl gehen
+      if (r.kind === 'fp' && S.fp.dir === 'dec') S.fp.bits = hexOf(fpPack(fpEncode(parseDec(fpShortest(r.u, r.w)), S.fp.width), S.fp.width), S.fp.width);
+      return full();
+    }
+    const fex = e.target.closest('[data-fex]');
+    if (fex) {
+      S.fp.input = fex.dataset.fex;
       return full();
     }
     const dir = e.target.closest('[data-dir]');
@@ -1567,6 +1978,14 @@
       scrollTo({ top: $('#learn').getBoundingClientRect().top + scrollY - 20, behavior: 'smooth' });
       return;
     }
+    const fb = e.target.closest('.fbit[data-k]');
+    if (fb) {
+      const r = evaluate();
+      if (r.kind !== 'fp') return;
+      S.fp.dir = 'dec';
+      S.fp.bits = hexOf(r.u ^ (1n << BigInt(fb.dataset.k)), r.w);
+      return full();
+    }
     const bit = e.target.closest('.bit[data-k]');
     if (bit) {
       const r = evaluate();
@@ -1606,6 +2025,10 @@
     e.preventDefault();
   });
 
+  // Direktlink, z. B. bits.html#fp öffnet den IEEE-754-Modus
+  const hashMode = location.hash.slice(1);
+  if (['convert', 'arith', 'logic', 'tc', 'fp'].includes(hashMode)) S.mode = hashMode;
+
   TV.init({
     glyph: '01',
     strings: STRINGS,
@@ -1617,6 +2040,6 @@
   full();
 
   // Für Tests: reine Funktionen von außen prüfbar
-  window.BitLab = { genTwos, parse, parseReal, fracDigits, realText, genConvertReal, fmt, digits, genConvert, genArith, genLogic, calcLogic, autoWidth, state: S, render: full };
+  window.BitLab = { genFloat, fpEncode, fpDecode, fpPack, fpShortest, fpExact, parseDec, genTwos, parse, parseReal, fracDigits, realText, genConvertReal, fmt, digits, genConvert, genArith, genLogic, calcLogic, autoWidth, state: S, render: full };
   // #endregion
 })();

@@ -600,7 +600,11 @@ textarea {
     justify-content: space-between;
   }
   .themes {
-    gap: 12px;
+    gap: 11px;
+  }
+  /* Kopfzeile auf dem Handy in einer Zeile halten */
+  .topbar-right .nav-divider {
+    display: none;
   }
   .hero h1 {
     font-size: clamp(1.9rem, 9vw, 2.6rem);
@@ -727,24 +731,13 @@ textarea {
 /* #endregion */
 
 /* #region Einführungsvideo (Hub) */
-.tour-row {
-  margin: -6px 0 16px;
-}
-.tour-btn {
-  font: 600 0.8rem var(--mono);
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
-  border-radius: 999px;
-  padding: 7px 14px;
+/* Knopf in der Kopfzeile: sieht aus wie die anderen Textlinks dort (.link-inline) */
+button.tour-btn {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0;
   cursor: pointer;
-  transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.tour-btn:hover {
-  border-color: var(--accent);
-  transform: translateY(-1px);
 }
 .tour {
   width: min(960px, 94vw);

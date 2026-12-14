@@ -467,8 +467,8 @@
       }
       /* #endregion */
     </style>
-    <link rel="stylesheet" href="./shared/fx.css?v=3.7.1" />
-    <script src="./shared/fx.js?v=3.7.1"></script>
+    <link rel="stylesheet" href="./shared/fx.css?v=3.7.2" />
+    <script src="./shared/fx.js?v=3.7.2"></script>
   </head>
 
   <body>
@@ -487,6 +487,7 @@
             <button data-lang="en">EN</button>
           </div>
           <span class="nav-divider" aria-hidden="true"></span>
+          <button type="button" class="link-inline tour-btn" id="tourBtn"></button>
           <a class="link-inline" id="linkedin" href="#" target="_blank" rel="noopener">in ↗</a>
         </div>
       </header>
@@ -494,7 +495,6 @@
 
       <!-- #region Hero / Suche -->
       <p class="tagline" id="tagline"></p>
-      <p class="tour-row"><button type="button" class="tour-btn" id="tourBtn"></button></p>
       <dialog class="tour" id="tour" aria-label="Intro video">
         <video poster="./media/tour-de.jpg" controls playsinline preload="none">
           <source src="./media/tour-de.mp4" type="video/mp4" />
@@ -545,7 +545,7 @@
         linkedin: 'https://www.linkedin.com/in/andras-marro-5801491a5/',
         defaultTheme: 'black', // Start-Theme
         defaultLang: 'en', // Start-Sprache: 'de' oder 'en' (gilt bei jedem Refresh)
-        version: '3.7.1', // ToolVault Hub-Version
+        version: '3.7.2', // ToolVault Hub-Version
       };
 
       /* Reihenfolge + Namen der Themes für die Punkte oben rechts.
@@ -571,7 +571,8 @@
           metaSome: (v, n) => v + ' von ' + n + ' Tools · „/“ oder „f“ zum Fokussieren',
           empty: (q) => 'Keine Tools für „' + q + '“. Anderes Stichwort versuchen.',
           builtBy: 'gebaut von',
-          tourBtn: '▶ Kurze Einführung (2 Min.)',
+          tourBtn: '▶ Video',
+          tourTitle: 'Kurzes Einführungsvideo (2 Min.)',
           tourClose: 'Schließen',
           linkedin: 'LinkedIn',
         },
@@ -584,7 +585,8 @@
           metaSome: (v, n) => v + ' of ' + n + ' tools · press “/” or “f” to focus',
           empty: (q) => 'No tools for “' + q + '”. Try another keyword.',
           builtBy: 'built by',
-          tourBtn: '▶ Short intro (2 min, German)',
+          tourBtn: '▶ Video',
+          tourTitle: 'Short intro video (2 min, German)',
           tourClose: 'Close',
           linkedin: 'LinkedIn',
         },
@@ -1020,6 +1022,7 @@
         $('#lang').setAttribute('aria-label', dict.langAria);
         $('#built-by').textContent = dict.builtBy;
         $('#tourBtn').textContent = dict.tourBtn;
+        $('#tourBtn').title = dict.tourTitle;
         $('#tourClose').textContent = dict.tourClose;
         // dieselbe Sprache auch in den Tools verwenden (gilt für die Sitzung)
         try {

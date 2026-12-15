@@ -381,6 +381,43 @@
         flex-wrap: wrap;
         gap: 6px;
       }
+      /* Zugeklappt: 3 Zeilen Text, 5 Tags. Der Knopf liegt neben dem Link, nicht darin. */
+      .card-wrap {
+        position: relative;
+        display: flex;
+      }
+      .card-wrap > .card {
+        flex: 1;
+      }
+      .card-wrap.has-more > .card {
+        padding-bottom: 44px;
+      }
+      .card-wrap:not(.open) .card-desc {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        overflow: hidden;
+      }
+      .card-wrap:not(.open) .tag:nth-child(n + 6) {
+        display: none;
+      }
+      .card-more {
+        position: absolute;
+        left: 18px;
+        bottom: 14px;
+        font: 0.72rem 'JetBrains Mono', monospace;
+        color: var(--accent);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 3px 8px;
+        cursor: pointer;
+      }
+      .card-more:hover,
+      .card-more:focus-visible {
+        border-color: var(--accent);
+      }
       .tag {
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.68rem;
@@ -467,8 +504,8 @@
       }
       /* #endregion */
     </style>
-    <link rel="stylesheet" href="./shared/fx.css?v=3.10" />
-    <script src="./shared/fx.js?v=3.10"></script>
+    <link rel="stylesheet" href="./shared/fx.css?v=3.11" />
+    <script src="./shared/fx.js?v=3.11"></script>
   </head>
 
   <body>
@@ -545,7 +582,7 @@
         linkedin: 'https://www.linkedin.com/in/andras-marro-5801491a5/',
         defaultTheme: 'black', // Start-Theme
         defaultLang: 'en', // Start-Sprache: 'de' oder 'en' (gilt bei jedem Refresh)
-        version: '3.10', // ToolVault Hub-Version
+        version: '3.11', // ToolVault Hub-Version
       };
 
       /* Reihenfolge + Namen der Themes für die Punkte oben rechts.
@@ -570,6 +607,8 @@
           metaAll: (n) => n + ' Tools · „/“ oder „f“ zum Fokussieren',
           metaSome: (v, n) => v + ' von ' + n + ' Tools · „/“ oder „f“ zum Fokussieren',
           empty: (q) => 'Keine Tools für „' + q + '“. Anderes Stichwort versuchen.',
+          more: 'mehr ▾',
+          less: 'weniger ▴',
           builtBy: 'gebaut von',
           tourBtn: '▶ Video',
           tourTitle: 'Kurzes Einführungsvideo (2 Min.)',
@@ -584,6 +623,8 @@
           metaAll: (n) => n + ' tools · press “/” or “f” to focus',
           metaSome: (v, n) => v + ' of ' + n + ' tools · press “/” or “f” to focus',
           empty: (q) => 'No tools for “' + q + '”. Try another keyword.',
+          more: 'more ▾',
+          less: 'less ▴',
           builtBy: 'built by',
           tourBtn: '▶ Video',
           tourTitle: 'Short intro video (2 min, German)',
@@ -1031,7 +1072,21 @@
         tagsEl.className = 'card-tags';
 
         a.append(head, name, desc, tagsEl);
-        grid.appendChild(a);
+        const wrap = document.createElement('div');
+        wrap.className = 'card-wrap';
+        wrap.appendChild(a);
+        // Lange Karten bekommen einen Auf-/Zuklapp-Knopf
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.className = 'card-more';
+        more.setAttribute('aria-expanded', 'false');
+        more.addEventListener('click', () => {
+          const open = wrap.classList.toggle('open');
+          more.setAttribute('aria-expanded', String(open));
+          more.textContent = I18N[LANG][open ? 'less' : 'more'];
+        });
+        wrap.appendChild(more);
+        grid.appendChild(wrap);
 
         // Suche kennt beide Sprachen + alle Tags
         const haystack = (
@@ -1041,7 +1096,7 @@
           ' ' +
           tagsAll(tool.tags).join(' ')
         ).toLowerCase();
-        return { el: a, tool, name, desc, tagsEl, haystack };
+        return { el: a, wrap, more, tool, name, desc, tagsEl, haystack };
       });
 
       // Tags der Karten in der aktuellen Sprache neu zeichnen
@@ -1054,8 +1109,19 @@
             s.textContent = t;
             it.tagsEl.appendChild(s);
           });
+          it.more.textContent = I18N[LANG][it.wrap.classList.contains('open') ? 'less' : 'more'];
+        });
+        requestAnimationFrame(markLong);
+      }
+      function markLong() {
+        items.forEach((it) => {
+          if (it.wrap.classList.contains('open')) return;
+          const long = it.tagsEl.children.length > 5 || it.desc.scrollHeight > it.desc.clientHeight + 2;
+          it.wrap.classList.toggle('has-more', long);
+          it.more.hidden = !long;
         });
       }
+      addEventListener('resize', () => requestAnimationFrame(markLong));
 
       // --- Filtern + Tastatursteuerung ---
       const search = $('#search');
@@ -1079,7 +1145,7 @@
         visible = [];
         items.forEach((it) => {
           const match = !q || it.haystack.includes(q);
-          it.el.classList.toggle('is-hidden', !match);
+          it.wrap.classList.toggle('is-hidden', !match);
           if (match) {
             it.name.innerHTML = highlight(loc(it.tool.name), q);
             it.desc.innerHTML = highlight(loc(it.tool.desc), q);

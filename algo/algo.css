@@ -1,0 +1,116 @@
+/* Algo Lab · ergänzt tv.css, bits.css (Bühne/Player), data.css (Rechenzeilen, Tabellen) und fx.css */
+.inrow .field:not(.grow) {
+  flex: 1 1 9em;
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  height: 230px;
+  padding: 8px 4px 0;
+  margin-bottom: 10px;
+}
+.bar {
+  flex: 0 1 44px;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  font-family: var(--mono);
+}
+.bar i {
+  display: block;
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: color-mix(in srgb, var(--text-muted) 45%, transparent);
+  transition: height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.25s;
+}
+.bar b {
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+.bar em {
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  height: 1.2em;
+  color: var(--accent);
+}
+.bar.done i {
+  background: var(--accent-soft);
+  outline: 1px solid var(--accent);
+}
+.bar.pre i {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.bar.out {
+  opacity: 0.28;
+}
+.bar.s-cmp i,
+.bar.s-mid i {
+  background: var(--accent);
+}
+.bar.s-swap i,
+.bar.s-set i {
+  background: var(--warn, #e0a030);
+}
+.bar.s-swap em,
+.bar.s-set em {
+  color: var(--warn, #e0a030);
+}
+.bar.s-pivot i {
+  background: repeating-linear-gradient(45deg, var(--accent), var(--accent) 5px, transparent 5px, transparent 9px);
+  outline: 2px solid var(--accent);
+}
+.bar.s-min i,
+.bar.s-key i {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+.bar.s-found i {
+  background: var(--ok);
+}
+.bar.s-found em {
+  color: var(--ok);
+}
+.bar.s-lo i,
+.bar.s-hi i {
+  outline: 2px dashed var(--text-muted);
+}
+.bars.dense {
+  gap: 1px;
+}
+.bars.dense .bar b,
+.bars.dense .bar em {
+  display: none;
+}
+.bigo td.gbar {
+  width: 22%;
+  min-width: 80px;
+}
+.gbar i {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+}
+.bigo td:nth-child(3) {
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar i {
+    transition: none;
+  }
+}
+@media (max-width: 760px) {
+  .bars {
+    height: 180px;
+    gap: 3px;
+  }
+  .bar b {
+    font-size: 0.68rem;
+  }
+}

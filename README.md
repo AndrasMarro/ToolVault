@@ -14,8 +14,10 @@ Everything runs locally in the browser – no build step, no backend. Open `inde
 | Color Vision | `vision/` | Name colours in photos or via camera, colour vision test, simulate and compensate colour blindness |
 | JSON Formatter | `json/` | Validate, format, minify, repair and explore JSON as a tree |
 | Password Generator | `password/` | Passwords, passphrases and PINs with entropy and a strength check |
-| Bit Lab | `bits/` | Convert between bases 2–36 (including fractions with repeating digits), + − × ÷, AND/OR/XOR/NOT/shifts, two's complement and IEEE 754 floats (half/float/double) – instantly or step by step with animated explanations |
-| Data Lab | `data/` | Parity (even/odd, row/column), Hamming code with error location, storage sizes (units, images, text encodings), Huffman trees with encode/decode, compression rate/factor and audio sizes – instantly or step by step |
+| Bit Lab | `bits/` | Convert between bases 2–36 (including fractions with repeating digits), + − × ÷, AND/OR/XOR/NOT/shifts, two's complement, excess/bias integers and IEEE 754 floats (half/float/double) – instantly or step by step with animated explanations |
+| Data Lab | `data/` | Parity (even/odd, row/column), Hamming code (left→right or right→left as in class, with position XOR), code redundancy and Hamming distance, CRC polynomial division, storage sizes (units, transfer time, files per disk, images and scans, 1-bit bitmaps → hex, text encodings, text file size in ANSI/UTF-8/UTF-16 with hex-editor view and file-header detection), Huffman trees, run-length encoding, compression ratios KF/KR and audio sizes – instantly or step by step |
+| E-Lab | `elab/` | Electronics: Ohm's law and power (any two values), resistors/capacitors/inductors in series and parallel, resistor colour code (4/5 bands, E12/E24), voltage divider with load, LED series resistor, RC time constant with charge curve – with schematics and worked steps |
+| Audio Lab | `audio/` | Audio engineering: decibels (dBu, dBV, dB SPL, dBFS, adding levels, distance law), frequency ↔ note/MIDI/cents/wavelength, BPM → note lengths and delay times with tap tempo, sampling/Nyquist/aliasing/bit depth/file size, tone generator with oscilloscope and spectrum – with worked steps |
 | Encode & Hash | `encode/` | Base64, URL, HTML, hex, binary, Unicode · MD5/SHA/HMAC · JWT |
 | Text Toolkit | `text/` | Word counts, case conversion, line operations, find & replace |
 | Regex Tester | `regex/` | Live regex matching with groups, replace preview and presets |

@@ -467,8 +467,8 @@
       }
       /* #endregion */
     </style>
-    <link rel="stylesheet" href="./shared/fx.css?v=3.7.2" />
-    <script src="./shared/fx.js?v=3.7.2"></script>
+    <link rel="stylesheet" href="./shared/fx.css?v=3.8" />
+    <script src="./shared/fx.js?v=3.8"></script>
   </head>
 
   <body>
@@ -545,7 +545,7 @@
         linkedin: 'https://www.linkedin.com/in/andras-marro-5801491a5/',
         defaultTheme: 'black', // Start-Theme
         defaultLang: 'en', // Start-Sprache: 'de' oder 'en' (gilt bei jedem Refresh)
-        version: '3.7.2', // ToolVault Hub-Version
+        version: '3.8', // ToolVault Hub-Version
       };
 
       /* Reihenfolge + Namen der Themes für die Punkte oben rechts.
@@ -714,13 +714,37 @@
         {
           name: 'Data Lab',
           desc: {
-            de: 'Paritätsbits, Hamming-Code, Speicherbedarf (Einheiten, Bilder, Text/UTF-8), Huffman-Baum, Kompressionsrate – mit Rechenweg.',
-            en: 'Parity bits, Hamming code, storage needs (units, images, text/UTF-8), Huffman tree, compression ratio – with worked steps.',
+            de: 'Parität, Hamming, CRC, Redundanz · Speicher, Übertragungsdauer, Textdatei im Hex-Editor, 1-Bit-Bild · Huffman, RLE, KF/KR – mit Rechenweg.',
+            en: 'Parity, Hamming, CRC, redundancy · storage, transfer time, text file in a hex editor, 1-bit image · Huffman, RLE, compression ratios – with worked steps.',
           },
           url: './data/data.html',
           tags: {
-            de: ['parität', 'hamming', 'fehlerkorrektur', 'huffman', 'kompression', 'speicher', 'kib', 'utf-8', 'ascii', 'audio'],
-            en: ['parity', 'hamming', 'error correction', 'huffman', 'compression', 'storage', 'kib', 'utf-8', 'ascii', 'audio'],
+            de: ['parität', 'hamming', 'crc', 'redundanz', 'hamming-abstand', 'fehlerkorrektur', 'huffman', 'rle', 'kompression', 'speicher', 'übertragung', 'hex-editor', 'ansi', 'utf-16', 'bitmap', 'scan', 'dpi', 'kib', 'utf-8', 'ascii'],
+            en: ['parity', 'hamming', 'crc', 'redundancy', 'hamming distance', 'error correction', 'huffman', 'rle', 'compression', 'storage', 'transfer', 'hex editor', 'ansi', 'utf-16', 'bitmap', 'scan', 'dpi', 'kib', 'utf-8', 'ascii'],
+          },
+        },
+        {
+          name: 'E-Lab',
+          desc: {
+            de: 'Elektrotechnik: Ohmsches Gesetz, Widerstände in Reihe/parallel, Farbcode, Spannungsteiler, LED-Vorwiderstand, RC-Glied – mit Schaltbild und Rechenweg.',
+            en: "Electronics: Ohm's law, series/parallel resistors, colour code, voltage divider, LED resistor, RC circuit – with schematics and worked steps.",
+          },
+          url: './elab/elab.html',
+          tags: {
+            de: ['elektrotechnik', 'ohm', 'spannung', 'strom', 'widerstand', 'leistung', 'farbcode', 'e12', 'spannungsteiler', 'led', 'kondensator', 'rc'],
+            en: ['electronics', 'ohm', 'voltage', 'current', 'resistor', 'power', 'colour code', 'e12', 'voltage divider', 'led', 'capacitor', 'rc'],
+          },
+        },
+        {
+          name: 'Audio Lab',
+          desc: {
+            de: 'Audiotechnik: Dezibel, Frequenz ↔ Note, BPM & Delay, Abtastung/Nyquist/Bittiefe, Tongenerator mit Oszilloskop – mit Rechenweg.',
+            en: 'Audio: decibels, frequency ↔ note, BPM & delay, sampling/Nyquist/bit depth, tone generator with oscilloscope – with worked steps.',
+          },
+          url: './audio/audio.html',
+          tags: {
+            de: ['audio', 'dezibel', 'db', 'pegel', 'frequenz', 'note', 'midi', 'bpm', 'delay', 'abtastrate', 'nyquist', 'bittiefe', 'wav', 'ton', 'sinus'],
+            en: ['audio', 'decibel', 'db', 'level', 'frequency', 'note', 'midi', 'bpm', 'delay', 'sample rate', 'nyquist', 'bit depth', 'wav', 'tone', 'sine'],
           },
         },
         {
@@ -738,13 +762,13 @@
         {
           name: 'Bit Lab',
           desc: {
-            de: 'Binär, Hex, Oktal, Dezimal umrechnen (auch Kommazahlen), rechnen, AND/OR/XOR, Zweierkomplement, IEEE 754 – mit animiertem Rechenweg.',
-            en: "Convert binary, hex, octal, decimal (fractions too), calculate, AND/OR/XOR, two's complement, IEEE 754 – with animated steps.",
+            de: 'Binär, Hex, Oktal, Dezimal umrechnen (auch Kommazahlen), rechnen, AND/OR/XOR, Zweierkomplement, Exzess/Bias, IEEE 754 – mit animiertem Rechenweg.',
+            en: "Convert binary, hex, octal, decimal (fractions too), calculate, AND/OR/XOR, two's complement, excess/bias, IEEE 754 – with animated steps.",
           },
           url: './bits/bits.html',
           tags: {
-            de: ['binär', 'hex', 'dezimal', 'zahlensystem', 'logik', 'zweierkomplement', 'ieee 754', 'gleitkomma', 'float'],
-            en: ['binary', 'hex', 'decimal', 'number base', 'logic', "two's complement", 'ieee 754', 'floating point', 'float'],
+            de: ['binär', 'hex', 'dezimal', 'zahlensystem', 'logik', 'zweierkomplement', 'ieee 754', 'gleitkomma', 'float', 'exzess', 'bias'],
+            en: ['binary', 'hex', 'decimal', 'number base', 'logic', "two's complement", 'ieee 754', 'floating point', 'float', 'excess', 'bias'],
           },
         },
         {

@@ -467,8 +467,8 @@
       }
       /* #endregion */
     </style>
-    <link rel="stylesheet" href="./shared/fx.css?v=3.8" />
-    <script src="./shared/fx.js?v=3.8"></script>
+    <link rel="stylesheet" href="./shared/fx.css?v=3.9" />
+    <script src="./shared/fx.js?v=3.9"></script>
   </head>
 
   <body>
@@ -545,7 +545,7 @@
         linkedin: 'https://www.linkedin.com/in/andras-marro-5801491a5/',
         defaultTheme: 'black', // Start-Theme
         defaultLang: 'en', // Start-Sprache: 'de' oder 'en' (gilt bei jedem Refresh)
-        version: '3.8', // ToolVault Hub-Version
+        version: '3.9', // ToolVault Hub-Version
       };
 
       /* Reihenfolge + Namen der Themes für die Punkte oben rechts.
@@ -745,6 +745,54 @@
           tags: {
             de: ['audio', 'dezibel', 'db', 'pegel', 'frequenz', 'note', 'midi', 'bpm', 'delay', 'abtastrate', 'nyquist', 'bittiefe', 'wav', 'ton', 'sinus'],
             en: ['audio', 'decibel', 'db', 'level', 'frequency', 'note', 'midi', 'bpm', 'delay', 'sample rate', 'nyquist', 'bit depth', 'wav', 'tone', 'sine'],
+          },
+        },
+        {
+          name: 'Net Lab',
+          desc: {
+            de: 'Netzwerk: Subnetz aus IP und Maske, Netze aufteilen (auch VLSM), IPv6 kürzen und ausschreiben, Ports nachschlagen – Bit für Bit erklärt.',
+            en: 'Networking: subnet from IP and mask, splitting networks (incl. VLSM), shortening and expanding IPv6, port lookup – explained bit by bit.',
+          },
+          url: './net/net.html',
+          tags: {
+            de: ['netzwerk', 'ip', 'subnetz', 'subnetzmaske', 'cidr', 'vlsm', 'broadcast', 'ipv4', 'ipv6', 'port', 'tcp', 'udp'],
+            en: ['network', 'ip', 'subnet', 'subnet mask', 'cidr', 'vlsm', 'broadcast', 'ipv4', 'ipv6', 'port', 'tcp', 'udp'],
+          },
+        },
+        {
+          name: 'Logic Lab',
+          desc: {
+            de: 'Boolesche Algebra: Ausdruck → Wahrheitstabelle, KV-Diagramm und Minimalform (DNF/KNF), Tabelle anklicken, zwei Ausdrücke vergleichen – mit Rechenweg.',
+            en: 'Boolean algebra: expression → truth table, Karnaugh map and minimal form (DNF/CNF), click a truth table, compare two expressions – with worked steps.',
+          },
+          url: './logic/logic.html',
+          tags: {
+            de: ['logik', 'boolesch', 'wahrheitstabelle', 'kv', 'karnaugh', 'dnf', 'knf', 'minimieren', 'schaltalgebra', 'und', 'oder', 'xor', 'de morgan'],
+            en: ['logic', 'boolean', 'truth table', 'karnaugh', 'k-map', 'dnf', 'cnf', 'minimize', 'and', 'or', 'xor', 'de morgan'],
+          },
+        },
+        {
+          name: 'Algo Lab',
+          desc: {
+            de: 'Algorithmen: Bubble, Selection, Insertion, Merge und Quick Sort als Animation, lineare und binäre Suche, Big-O-Vergleich – Schritt für Schritt.',
+            en: 'Algorithms: bubble, selection, insertion, merge and quick sort animated, linear and binary search, Big O comparison – step by step.',
+          },
+          url: './algo/algo.html',
+          tags: {
+            de: ['algorithmus', 'sortieren', 'bubble sort', 'quicksort', 'mergesort', 'insertion', 'selection', 'suche', 'binäre suche', 'big-o', 'komplexität', 'laufzeit'],
+            en: ['algorithm', 'sorting', 'bubble sort', 'quicksort', 'merge sort', 'insertion', 'selection', 'search', 'binary search', 'big o', 'complexity', 'runtime'],
+          },
+        },
+        {
+          name: 'Sys Lab',
+          desc: {
+            de: 'Admin-Alltag: Dateirechte (chmod) zwischen Zahl und rwx, Cron-Ausdrücke in Klartext mit nächsten Läufen, HTTP-Statuscodes und Methoden.',
+            en: 'Admin basics: file permissions (chmod) between number and rwx, cron expressions in plain language with next runs, HTTP status codes and methods.',
+          },
+          url: './sys/sys.html',
+          tags: {
+            de: ['linux', 'chmod', 'rechte', 'rwx', 'cron', 'crontab', 'http', 'statuscode', '404', 'get', 'post', 'unix'],
+            en: ['linux', 'chmod', 'permissions', 'rwx', 'cron', 'crontab', 'http', 'status code', '404', 'get', 'post', 'unix'],
           },
         },
         {

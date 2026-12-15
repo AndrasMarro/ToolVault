@@ -1,4 +1,5 @@
-/* Lab-Gerüst · gemeinsame Hülle für Rechner mit Rechenweg (E-Lab, Audio Lab).
+/* Lab-Gerüst · gemeinsame Hülle für Rechner mit Rechenweg (E-Lab, Audio Lab, Net/Logic/Algo/Sys Lab).
+   Modi ohne steps() sind reine Nachschlage-Modi: dort gibt es nur die Rechner-Ansicht.
    Ein Tool beschreibt nur seine Modi:
      TVLab({ store, glyph, strings: {de, en}, modes: {
        id: { def: {…}, inputs(c), calc(c) → st | {error}, quick(st, c) → [[titel, html], …],
@@ -214,15 +215,20 @@
       paintPlay();
     }
     function render() {
-      $$('#viewSeg button').forEach((b) => b.setAttribute('aria-selected', b.dataset.view === S.view));
+      // Nachschlage-Modi ohne Rechenweg zeigen immer den Rechner
+      const view = M().steps ? S.view : 'quick';
+      $$('#viewSeg button').forEach((b) => {
+        b.setAttribute('aria-selected', b.dataset.view === view);
+        b.disabled = b.dataset.view === 'learn' && !M().steps;
+      });
       $$('#modeSeg button').forEach((b) => b.setAttribute('aria-selected', b.dataset.mode === S.mode));
       const st = evaluate();
       $('#err').textContent = st.error || '';
-      $('#quick').hidden = S.view !== 'quick';
-      $('#learn').hidden = S.view !== 'learn';
-      if (S.view === 'quick') renderQuick(st);
+      $('#quick').hidden = view !== 'quick';
+      $('#learn').hidden = view !== 'learn';
+      if (view === 'quick') renderQuick(st);
       else renderLearn(st);
-      M().after && M().after(st, C(), S.view);
+      M().after && M().after(st, C(), view);
       save();
     }
     function full() {
@@ -293,7 +299,7 @@
       if (b) stop(), go(+b.dataset.i);
     });
     document.addEventListener('keydown', (e) => {
-      if (S.view !== 'learn' || e.target.matches('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (S.view !== 'learn' || !M().steps || e.target.matches('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
       const a = { ArrowRight: () => go(idx + 1), ArrowLeft: () => go(idx - 1), Home: () => go(0), End: () => go(steps.length - 1) }[e.key];
       if (a) stop(), a();
       else if (e.key === ' ') play();

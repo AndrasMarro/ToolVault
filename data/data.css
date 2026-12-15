@@ -398,8 +398,13 @@
   .huffgrid {
     grid-template-columns: minmax(0, 1fr);
   }
+  /* Handy: Name über die ganze Breite, darunter Wert + Kopieren – Zahlen brechen so nicht mitten drin um */
   .outs .out-row {
-    grid-template-columns: minmax(6em, 9em) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 2px;
+  }
+  .outs .out-row .ob {
+    grid-column: 1 / -1;
   }
   .outs .out-row .oc {
     display: none;

@@ -1,0 +1,164 @@
+/* Net Lab · ergänzt tv.css, bits.css (Bühne/Player), data.css (Rechenzeilen, Tabellen) und fx.css */
+.inrow .field:not(.grow) {
+  flex: 1 1 9em;
+}
+.ngwrap {
+  overflow-x: auto;
+  margin: 4px 0 12px;
+}
+.nggrid {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 100%;
+  font-family: var(--mono);
+}
+.board .nggrid {
+  min-width: 0;
+}
+.ngrow {
+  display: grid;
+  grid-template-columns: 9.5em max-content minmax(9em, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.nglab {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+.ngbits,
+.ngparts {
+  display: flex;
+  width: calc(32 * var(--bw) + 3 * var(--bo));
+}
+.nggrid {
+  --bw: 1.25rem;
+  --bo: 0.6rem;
+}
+.ngparts {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.ngpart {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 4px;
+}
+.ngpart.n {
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+}
+.ngpart.h {
+  border-bottom: 2px dashed var(--text-muted);
+  text-align: right;
+}
+.nb {
+  width: var(--bw);
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.nb.oct {
+  margin-left: var(--bo);
+}
+.nb.n {
+  color: var(--text);
+  font-weight: 700;
+  background: var(--accent-soft);
+}
+.nb.h {
+  color: var(--text-muted);
+}
+.nb.one.h {
+  color: var(--text);
+}
+.nb.cut {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.ngdec {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ngrow.mask .ngdec {
+  color: var(--text-muted);
+}
+.ngrow.res .nglab {
+  color: var(--text);
+  font-weight: 700;
+}
+.ngrow.fresh {
+  animation: ngIn 0.45s ease both;
+}
+@keyframes ngIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.v6 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--mono);
+  font-size: 1.15rem;
+  margin: 8px 0 12px;
+}
+.v6 span {
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 2.2em;
+  text-align: center;
+}
+.v6 span.zr {
+  border-style: dashed;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.v6 i {
+  font-style: normal;
+  color: var(--text-muted);
+}
+.v6bin {
+  margin-top: 10px;
+  font-size: 0.82rem;
+}
+.v6bin code {
+  display: block;
+  margin-top: 6px;
+  word-break: break-all;
+  font-family: var(--mono);
+}
+.htable.ports td:first-child {
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ngrow.fresh {
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  .ngrow {
+    grid-template-columns: max-content;
+    gap: 0;
+  }
+  .nglab {
+    text-align: left;
+  }
+  .nghead .nglab,
+  .nghead .ngdec {
+    display: none;
+  }
+  .nggrid {
+    --bw: 0.62rem;
+    --bo: 0.25rem;
+  }
+  .nb {
+    font-size: 0.72rem;
+  }
+}

@@ -1,0 +1,234 @@
+/* Quanten Lab · ergänzt tv.css, bits.css (Bühne/Player), data.css (Rechenzeilen, Tabellen) und fx.css */
+.inrow .field:not(.grow) {
+  flex: 1 1 9em;
+}
+.gbtn {
+  min-width: 2.6em;
+  font-weight: 700;
+}
+
+/* Bild links, Werte rechts */
+.qgrid {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+.qgrid > svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Bloch-Kugel */
+.bloch .sph {
+  fill: color-mix(in srgb, var(--accent) 6%, transparent);
+  stroke: var(--text-muted);
+  stroke-width: 1.2;
+}
+.bloch .eq {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 3;
+  opacity: 0.7;
+}
+.bloch .ax {
+  stroke: var(--text-muted);
+  stroke-width: 0.8;
+  opacity: 0.6;
+}
+.bloch text {
+  font: 12px var(--mono);
+  fill: var(--text-muted);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.bloch .vec {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.bloch .tip {
+  fill: var(--accent);
+}
+.bloch .drop {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+.bloch .old {
+  stroke: var(--text-muted);
+  fill: var(--text-muted);
+  stroke-dasharray: 5 4;
+  stroke-width: 2;
+}
+
+/* Matrix und Vektor */
+.qm {
+  display: inline-grid;
+  vertical-align: middle;
+  gap: 2px 12px;
+  padding: 2px 8px;
+  border-left: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  border-radius: 6px;
+  text-align: center;
+  margin: 3px 2px;
+}
+.qm.m {
+  grid-template-columns: auto auto;
+}
+
+/* Wahrscheinlichkeits-Balken: Breite + Zahl, nie nur Farbe */
+.pbar {
+  display: inline-block;
+  width: 5.5em;
+  height: 0.7em;
+  margin-right: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text-muted) 20%, transparent);
+  vertical-align: middle;
+  overflow: hidden;
+}
+.pbar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.qtab td.pcell {
+  white-space: nowrap;
+}
+.qtab tr.zero td {
+  opacity: 0.45;
+}
+.qtab tr.chg td {
+  background: var(--accent-soft);
+}
+
+/* Schaltbild */
+.qcwrap {
+  overflow-x: auto;
+  margin-bottom: 8px;
+}
+.qcirc {
+  display: block;
+  margin: 0 auto;
+  max-width: none;
+}
+.qcirc .wire {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+.qcirc .wl {
+  font: 12px var(--mono);
+  fill: var(--text-muted);
+}
+.qcirc .gbox {
+  fill: var(--surface, #111);
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+.qcirc .gt {
+  font: 700 14px var(--mono);
+  fill: var(--text);
+  text-anchor: middle;
+}
+.qcirc .gl {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  fill: none;
+}
+.qcirc .dot {
+  fill: var(--accent);
+}
+.qcirc .oplus {
+  fill: var(--surface, #111);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+.qcirc .hl {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-dasharray: 4 3;
+}
+.qcirc .dim {
+  opacity: 0.35;
+}
+
+/* Spektrum */
+.spec {
+  position: relative;
+  height: 16px;
+  margin: 6px 0 2px;
+  border-radius: 8px;
+  overflow: visible;
+}
+.spec .sb {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: color-mix(in srgb, var(--text-muted) 22%, transparent);
+  border-right: 1px solid var(--border);
+}
+.spec .sb.vis {
+  background: linear-gradient(90deg, #8b5cf6, #3b82f6, #22c55e, #eab308, #f97316, #ef4444);
+}
+.spec .mk {
+  position: absolute;
+  top: 14px;
+  transform: translateX(-50%);
+  color: var(--accent);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.speclab {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 12px;
+  font: 0.72rem var(--mono);
+  color: var(--text-muted);
+}
+
+/* Energieniveaus */
+.levels .lv {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+.levels .lv.on {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.levels .lv.inf {
+  stroke-dasharray: 4 4;
+}
+.levels text {
+  font: 11px var(--mono);
+  fill: var(--text-muted);
+}
+.levels .ll.on {
+  fill: var(--text);
+  font-weight: 700;
+}
+.levels .le {
+  text-anchor: end;
+}
+.levels .tr {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.levels .trh {
+  fill: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .qgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qgrid > svg {
+    max-width: 260px;
+    justify-self: center;
+  }
+  .pbar {
+    width: 3.2em;
+  }
+}

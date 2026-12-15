@@ -931,3 +931,58 @@ button.fbit:hover {
   }
 }
 /* #endregion */
+
+/* #region Exzess / Biased */
+.bline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.4em, 1fr));
+  gap: 4px;
+  margin-top: 12px;
+  width: 100%;
+}
+.bline span {
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+  font: 0.74rem var(--mono);
+}
+.bline span.msb1 {
+  border-style: dashed;
+}
+.bline span.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.bline code {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.bseq {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+.bseq .d {
+  position: relative;
+  width: 2.4em;
+  padding: 6px 0 14px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: 700 1.05rem var(--mono);
+}
+.bseq .d i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  font: normal 0.55rem var(--mono);
+  color: var(--text-muted);
+}
+.bseq .d.hl {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}

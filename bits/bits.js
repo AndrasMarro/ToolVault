@@ -1470,6 +1470,140 @@
   }
   // #endregion
 
+  // #region Exzess / Biased (Kapitel 04: Code = Wert + Bias)
+  Object.assign(STRINGS.de, {
+    m_bias: 'Exzess / Biased',
+    bi_kind: 'Schreibweise',
+    bi_ieee: (b) => `Biased (Bias ${b}, wie IEEE-Exponent)`,
+    bi_exc: (b) => `Exzess (Bias ${b}, sbyte)`,
+    bi_enc: 'Zahl → Code',
+    bi_dec: 'Code → Zahl',
+    bi_in: 'Ganze Zahl (auch negativ)',
+    bi_inBits: 'Code (binär)',
+    bi_range: (w, b, lo, hi) => `${w} Bit mit Bias ${b}: Werte von ${lo} bis ${hi}.`,
+    bi_bad: 'Bitte eine ganze Zahl eingeben.',
+    bi_badBits: (w) => `Bitte nur 0 und 1, höchstens ${w} Stellen.`,
+    bi_out: (lo, hi) => `Ausserhalb des Bereichs ${lo} … ${hi}.`,
+    bi_value: 'Wert',
+    bi_codeDec: 'Code dezimal',
+    bi_code: 'Code (binär)',
+    bi_tc: 'Zum Vergleich: Zweierkomplement',
+    bi_other: (b) => `Zum Vergleich: Bias ${b}`,
+    bi_msb: (k) => (k === 'ieee' ? 'Merke: vorderstes Bit 1 ⇒ Wert ≥ +1 · vorderstes Bit 0 ⇒ Wert ≤ 0' : 'Merke: vorderstes Bit 1 ⇒ Wert ≥ 0 · vorderstes Bit 0 ⇒ Wert negativ'),
+    bi_ieeeHint: 'Im IEEE-754-Exponenten sind die Codes 0000 0000 (Null/subnormal) und 1111 1111 (Unendlich/NaN) reserviert – normale Exponenten gehen darum von −126 bis +127.',
+    bi_intro: (b, lo, hi, k) =>
+      `<b>Biased- bzw. Exzess-Schreibweise:</b> Statt eines Vorzeichens wird zu jeder Zahl ein fester Wert addiert – der <b>Bias</b> (hier ${b}). So werden alle Zahlen von ${lo} bis ${hi} zu positiven Codes, die man einfach binär speichert. ${k === 'ieee' ? 'Bias 127 = 2⁷ − 1 nutzt der Exponent bei IEEE 754.' : 'Bias 128 = 2⁷ heisst auch Exzess-128.'}`,
+    bi_s_add: (v, b, c) => `<b>Schritt 1:</b> Code = Zahl + Bias = ${v} + ${b} = <b>${c}</b>.`,
+    bi_s_pow: (p, rest, ok) => (ok ? `${rest} ≥ ${p} → <b>1</b> schreiben und ${p} abziehen: Rest ${rest - p}.` : `${rest} &lt; ${p} → <b>0</b> schreiben, Rest bleibt ${rest}.`),
+    bi_s_bin: '<b>Schritt 2:</b> Den Code binär schreiben: der Reihe nach die Stellenwerte (grösster zuerst) abziehen – passt er, 1 schreiben, sonst 0.',
+    bi_s_done: (bits) => `Fertig: <b>${bits}</b>.`,
+    bi_d_sum: 'Den Code als normale Binärzahl lesen: Stellenwerte der Einsen addieren.',
+    bi_d_sub: (c, b, v) => `Bias wieder abziehen: ${c} − ${b} = <b>${v}</b>.`,
+  });
+  Object.assign(STRINGS.en, {
+    m_bias: 'Excess / biased',
+    bi_kind: 'Notation',
+    bi_ieee: (b) => `Biased (bias ${b}, like IEEE exponent)`,
+    bi_exc: (b) => `Excess (bias ${b}, sbyte)`,
+    bi_enc: 'Number → code',
+    bi_dec: 'Code → number',
+    bi_in: 'Whole number (negative too)',
+    bi_inBits: 'Code (binary)',
+    bi_range: (w, b, lo, hi) => `${w} bits with bias ${b}: values from ${lo} to ${hi}.`,
+    bi_bad: 'Please enter a whole number.',
+    bi_badBits: (w) => `Only 0 and 1, at most ${w} digits.`,
+    bi_out: (lo, hi) => `Outside the range ${lo} … ${hi}.`,
+    bi_value: 'Value',
+    bi_codeDec: 'Code (decimal)',
+    bi_code: 'Code (binary)',
+    bi_tc: "For comparison: two's complement",
+    bi_other: (b) => `For comparison: bias ${b}`,
+    bi_msb: (k) => (k === 'ieee' ? 'Remember: leading bit 1 ⇒ value ≥ +1 · leading bit 0 ⇒ value ≤ 0' : 'Remember: leading bit 1 ⇒ value ≥ 0 · leading bit 0 ⇒ value negative'),
+    bi_ieeeHint: 'In the IEEE 754 exponent the codes 0000 0000 (zero/subnormal) and 1111 1111 (infinity/NaN) are reserved – so normal exponents run from −126 to +127.',
+    bi_intro: (b, lo, hi, k) =>
+      `<b>Biased or excess notation:</b> instead of a sign, a fixed value – the <b>bias</b> (here ${b}) – is added to every number. That turns all numbers from ${lo} to ${hi} into positive codes that are simply stored in binary. ${k === 'ieee' ? 'Bias 127 = 2⁷ − 1 is used by the IEEE 754 exponent.' : 'Bias 128 = 2⁷ is also called excess-128.'}`,
+    bi_s_add: (v, b, c) => `<b>Step 1:</b> code = number + bias = ${v} + ${b} = <b>${c}</b>.`,
+    bi_s_pow: (p, rest, ok) => (ok ? `${rest} ≥ ${p} → write <b>1</b> and subtract ${p}: rest ${rest - p}.` : `${rest} &lt; ${p} → write <b>0</b>, rest stays ${rest}.`),
+    bi_s_bin: '<b>Step 2:</b> write the code in binary: subtract the place values one by one (largest first) – if it fits write 1, otherwise 0.',
+    bi_s_done: (bits) => `Done: <b>${bits}</b>.`,
+    bi_d_sum: 'Read the code as an ordinary binary number: add the place values of the ones.',
+    bi_d_sub: (c, b, v) => `Subtract the bias again: ${c} − ${b} = <b>${v}</b>.`,
+  });
+  const biasOf = (w, k) => (k === 'ieee' ? 2 ** (w - 1) - 1 : 2 ** (w - 1));
+  const g4 = (b) => b.replace(/\B(?=(\d{4})+$)/g, ' ');
+  const sgn = (v) => (v > 0 ? '+' + v : v < 0 ? '−' + -v : '0');
+  function biasEval() {
+    const c = S.bias;
+    const w = c.width;
+    const b = biasOf(w, c.kind);
+    const lo = -b;
+    const hi = 2 ** w - 1 - b;
+    if (c.dir === 'enc') {
+      const raw = String(c.input).trim().replace('−', '-');
+      if (!/^[+-]?\d+$/.test(raw)) return { error: t('bi_bad') };
+      const v = +raw;
+      if (v < lo || v > hi) return { error: t('bi_out', sgn(lo), sgn(hi)) };
+      return { kind: 'bias', dir: 'enc', w, b, lo, hi, v, code: v + b };
+    }
+    const raw = String(c.bits).replace(/\s/g, '');
+    if (!raw || /[^01]/.test(raw) || raw.length > w) return { error: t('bi_badBits', w) };
+    const code = parseInt(raw, 2);
+    return { kind: 'bias', dir: 'dec', w, b, lo, hi, code, v: code - b };
+  }
+  const biasBits = (r) => r.code.toString(2).padStart(r.w, '0');
+  function biasLine(r) {
+    const anchors = [...new Set([r.lo, Math.round(r.lo / 2), -1, 0, 1, r.hi, r.v])].filter((x) => x >= r.lo && x <= r.hi).sort((a, z) => a - z);
+    return `<div class="bline">${anchors
+      .map((x) => `<span class="${x === r.v ? 'on' : ''} ${(x + r.b) >> (r.w - 1) ? 'msb1' : ''}"><b>${sgn(x)}</b><code>${g4((x + r.b).toString(2).padStart(r.w, '0'))}</code></span>`)
+      .join('')}</div>`;
+  }
+  function renderBias(r, learnBtn) {
+    const bits = biasBits(r);
+    const cells = bits
+      .split('')
+      .map((bit, i) => `<span class="bit ${bit === '1' ? 'one' : ''} ${i === 0 ? 'sign' : ''}"><span>${bit}</span><i>${2 ** (r.w - 1 - i)}</i></span>`)
+      .join('');
+    const orow = (label, val, copy) => `<div class="out-row"><span class="ob">${label}</span><code class="ov">${esc(val)}</code><span class="oc"></span>${copy === null ? '<span></span>' : `<button class="btn sm" data-copyv="${esc(copy)}">${t('copy')}</button>`}</div>`;
+    const ok = S.bias.kind === 'ieee' ? 'excess' : 'ieee';
+    const ob = biasOf(r.w, ok);
+    const oc = r.v + ob;
+    const tcOk = r.v >= -(2 ** (r.w - 1)) && r.v < 2 ** (r.w - 1);
+    return `<div class="box"><h2 class="box-title"><span>${sgn(r.v)} ↔ ${g4(bits)} · Bias ${r.b}</span>${learnBtn}</h2>
+      <div class="bitgrid tc" style="--w:${r.w}">${cells}</div><p class="hint">${t('bi_msb', S.bias.kind)}</p>
+      <div class="outs tc">${orow(t('bi_value'), sgn(r.v), String(r.v))}${orow(t('bi_codeDec'), `${r.v} + ${r.b} = ${r.code}`, String(r.code))}${orow(t('bi_code'), g4(bits), bits)}${orow(
+        'Hex',
+        '0x' + r.code.toString(16).toUpperCase().padStart(Math.ceil(r.w / 4), '0'),
+        null,
+      )}${oc >= 0 && oc < 2 ** r.w ? orow(t('bi_other', ob), g4(oc.toString(2).padStart(r.w, '0')), null) : ''}${tcOk ? orow(t('bi_tc'), g4((r.v < 0 ? 2 ** r.w + r.v : r.v).toString(2).padStart(r.w, '0')), null) : ''}</div>
+      ${biasLine(r)}${S.bias.kind === 'ieee' && r.w === 8 ? `<p class="hint">${t('bi_ieeeHint')}</p>` : ''}</div>`;
+  }
+  function genBias(r) {
+    const steps = [{ html: board(biasLine(r)), text: L().bi_intro(r.b, sgn(r.lo), sgn(r.hi), S.bias.kind) + ' ' + t('bi_msb', S.bias.kind) }];
+    const bits = biasBits(r);
+    const row = (k, cls = () => '') => `<div class="bseq">${bits
+      .split('')
+      .map((ch, i) => `<span class="d ${cls(i)}">${i < k ? ch : '·'}<i>${2 ** (r.w - 1 - i)}</i></span>`)
+      .join('')}</div>`;
+    if (r.dir === 'enc') {
+      steps.push({ html: board(`<div class="sum big fresh">${sgn(r.v)} + ${r.b} = ${r.code}</div>`), text: L().bi_s_add(sgn(r.v), r.b, r.code) });
+      steps.push({ html: board(row(0)), text: L().bi_s_bin });
+      let rest = r.code;
+      for (let i = 0; i < r.w; i++) {
+        const p = 2 ** (r.w - 1 - i);
+        const okp = rest >= p;
+        steps.push({ html: board(row(i + 1, (j) => (j === i ? 'fresh hl' : '')) + `<div class="sum">${L().bi_s_pow(p, rest, okp)}</div>`), text: L().bi_s_pow(p, rest, okp) });
+        if (okp) rest -= p;
+      }
+      steps.push({ html: board(row(r.w) + `<div class="sum big fresh">${sgn(r.v)} → ${g4(bits)}</div>`), text: L().bi_s_done(g4(bits)) + ' ' + t('bi_msb', S.bias.kind) });
+    } else {
+      const set = bits.split('').map((ch, i) => (ch === '1' ? 2 ** (r.w - 1 - i) : 0)).filter(Boolean);
+      steps.push({ html: board(row(r.w) + `<div class="sum big fresh">${set.join(' + ') || '0'} = ${r.code}</div>`), text: L().bi_d_sum });
+      steps.push({ html: board(row(r.w) + `<div class="sum big fresh">${r.code} − ${r.b} = ${sgn(r.v)}</div>`), text: L().bi_d_sub(r.code, r.b, sgn(r.v)) + ' ' + t('bi_msb', S.bias.kind) });
+    }
+    return steps;
+  }
+  // #endregion
+
   // #region Zustand + Eingaben
   const STORE = 'tv-bits';
   const S = {
@@ -1480,6 +1614,7 @@
     logic: { a: '1100 1010', b: '1010 0110', base: 2, op: 'AND', width: 'auto', shift: 2 },
     tc: { dir: 'enc', input: '-42', bits: '1101 0110', width: 8 },
     fp: { dir: 'enc', input: '0.1', bits: '0x3DCCCCCD', width: 32 },
+    bias: { dir: 'enc', input: '-114', bits: '0000 1101', width: 8, kind: 'ieee' },
   };
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
@@ -1518,6 +1653,17 @@
         <div class="inrow"><label class="field grow"><span>${enc ? t('fp_in') : t('fp_inBits')}</span><input type="text" id="${enc ? 'fIn' : 'fBits'}" spellcheck="false" autocomplete="off" value="${esc(enc ? c.input : c.bits)}"></label></div>
         ${enc ? `<div class="row fex"><span class="hint" style="margin:0">${t('fp_ex')}:</span>${['0.1', '-13.25', '0.333333333', '6.02e23', '1e-40', '65504', 'Infinity', 'NaN'].map((x) => `<button type="button" class="btn sm" data-fex="${x}">${x}</button>`).join('')}</div>` : ''}
         <div class="msg bad" id="err"></div>`;
+    } else if (S.mode === 'bias') {
+      const c = S.bias;
+      const enc = c.dir === 'enc';
+      const b = biasOf(c.width, c.kind);
+      const sb = (k, v, l, cur) => `<button type="button" data-bset='${JSON.stringify({ [k]: v })}' aria-selected="${cur === v}">${l}</button>`;
+      el.innerHTML = `<div class="inrow"><span class="seg small">${sb('dir', 'enc', t('bi_enc'), c.dir)}${sb('dir', 'dec', t('bi_dec'), c.dir)}</span>
+        <div class="field-base"><span class="lbl">${t('bi_kind')}</span><span class="seg small">${sb('kind', 'ieee', t('bi_ieee', biasOf(c.width, 'ieee')), c.kind)}${sb('kind', 'excess', t('bi_exc', biasOf(c.width, 'excess')), c.kind)}</span></div></div>
+        <div class="inrow"><label class="field grow"><span>${enc ? t('bi_in') : t('bi_inBits')}</span><input type="text" id="${enc ? 'bIn' : 'bBits'}" spellcheck="false" autocomplete="off" value="${esc(enc ? c.input : c.bits)}"></label>
+        <div class="field-base"><span class="lbl">${t('width')}</span><span class="seg small">${[4, 8, 11, 16].map((w) => sb('width', w, w, c.width)).join('')}</span></div></div>
+        <div class="row fex">${(enc ? ['0', '128', '-63', '-114', '-127', '1'] : ['0111 1111', '1111 1111', '0100 0000', '0000 1101', '1000 0000']).map((x) => `<button type="button" class="btn sm" data-bset='${JSON.stringify(enc ? { input: x } : { bits: x })}'>${x}</button>`).join('')}</div>
+        <p class="hint">${t('bi_range', c.width, b, sgn(-b), sgn(2 ** c.width - 1 - b))}</p><div class="msg bad" id="err"></div>`;
     } else if (S.mode === 'tc') {
       const c = S.tc;
       const enc = c.dir === 'enc';
@@ -1577,6 +1723,7 @@
       if (blen(p.value) > w) return err(t('e_long', w));
       return { kind: 'fp', dir: 'dec', w, u: p.value };
     }
+    if (S.mode === 'bias') return biasEval();
     if (S.mode === 'tc') {
       const c = S.tc;
       const w = c.width;
@@ -1709,6 +1856,8 @@
         ${fpStrip(u, w, { click: true })}<p class="hint">${t('fp_hint')}</p>${cards}
         <div class="expr small">(−1)${sup(dc.s)} × ${dc.ef ? '1' : '0'},${special ? '…' : dc.mf.toString(2).padStart(M, '0').replace(/0+$/, '') || '0'}₂ × 2${sup(special ? '…' : dc.e)} = ${esc(short)}</div>
         <div class="outs fpouts">${rows}</div></div>`;
+    } else if (r.kind === 'bias') {
+      q.innerHTML = renderBias(r, learnBtn);
     } else if (r.kind === 'tc') {
       const { w, v, u } = r;
       const bits = bitsOf(u, w);
@@ -1760,6 +1909,7 @@
     if (r.kind === 'convert') return r.frac ? genConvertReal(r) : genConvert(r.v, r.from, r.to);
     if (r.kind === 'arith') return genArith(r.a, r.op, r.b, r.base);
     if (r.kind === 'tc') return genTwos(r);
+    if (r.kind === 'bias') return genBias(r);
     if (r.kind === 'fp') return genFloat(r);
     return genLogic(r.a, r.b, r.op, r.w, r.shift);
   }
@@ -1769,6 +1919,7 @@
     if (r.kind === 'arith') return `${nb(r.a, r.base)} ${ASYM[r.op]} ${nb(r.b, r.base)} = ?`;
     if (r.kind === 'fp') return r.dir === 'enc' ? `${esc(S.fp.input)} → IEEE 754 ${FMT[r.w].name}` : `${hexOf(r.u, r.w)} → ${num('?', 10)}`;
     if (r.kind === 'tc') return r.dir === 'enc' ? `${nb(r.v, 10)} → ${r.w} Bit` : `${num(bitsOf(r.u, r.w), 2)} → ${num('?', 10)}`;
+    if (r.kind === 'bias') return r.dir === 'enc' ? `${sgn(r.v)} → Bias ${r.b}` : `${g4(biasBits(r))} → ?`;
     if (r.op === 'NOT') return `NOT ${nb(BigInt.asUintN(r.w, r.a), 2)}`;
     if (r.op === 'SHL' || r.op === 'SHR') return `${nb(BigInt.asUintN(r.w, r.a), 2)} ${LSYM[r.op]} ${r.shift}`;
     return `${nb(BigInt.asUintN(r.w, r.a), 2)} ${r.op} ${nb(BigInt.asUintN(r.w, r.b), 2)}`;
@@ -1872,10 +2023,10 @@
     stop();
     full();
   });
-  const cur = () => ({ convert: S.conv, arith: S.arith, logic: S.logic, tc: S.tc, fp: S.fp })[S.mode];
+  const cur = () => ({ convert: S.conv, arith: S.arith, logic: S.logic, tc: S.tc, fp: S.fp, bias: S.bias })[S.mode];
   $('#inputs').addEventListener('input', (e) => {
     const id = e.target.id;
-    const map = { cIn: ['conv', 'input'], aA: ['arith', 'a'], aB: ['arith', 'b'], lA: ['logic', 'a'], lB: ['logic', 'b'], lS: ['logic', 'shift'], tIn: ['tc', 'input'], tBits: ['tc', 'bits'], fIn: ['fp', 'input'], fBits: ['fp', 'bits'] };
+    const map = { cIn: ['conv', 'input'], aA: ['arith', 'a'], aB: ['arith', 'b'], lA: ['logic', 'a'], lB: ['logic', 'b'], lS: ['logic', 'shift'], tIn: ['tc', 'input'], tBits: ['tc', 'bits'], fIn: ['fp', 'input'], fBits: ['fp', 'bits'], bIn: ['bias', 'input'], bBits: ['bias', 'bits'] };
     if (map[id]) {
       S[map[id][0]][map[id][1]] = e.target.value;
       return later();
@@ -1891,6 +2042,15 @@
     }
   });
   $('#inputs').addEventListener('click', (e) => {
+    const bs = e.target.closest('[data-bset]');
+    if (bs) {
+      const r = evaluate();
+      const o = JSON.parse(bs.dataset.bset);
+      // Richtungswechsel: aktuelle Zahl mitnehmen
+      if (o.dir && r.kind === 'bias') Object.assign(S.bias, { input: String(r.v), bits: g4(biasBits(r)) });
+      Object.assign(S.bias, o);
+      return full();
+    }
     const bb = e.target.closest('[data-b]');
     if (bb) {
       const key = bb.closest('[data-base]').dataset.base;
@@ -2027,7 +2187,7 @@
 
   // Direktlink, z. B. bits.html#fp öffnet den IEEE-754-Modus
   const hashMode = location.hash.slice(1);
-  if (['convert', 'arith', 'logic', 'tc', 'fp'].includes(hashMode)) S.mode = hashMode;
+  if (['convert', 'arith', 'logic', 'tc', 'fp', 'bias'].includes(hashMode)) S.mode = hashMode;
 
   TV.init({
     glyph: '01',
@@ -2040,6 +2200,6 @@
   full();
 
   // Für Tests: reine Funktionen von außen prüfbar
-  window.BitLab = { genFloat, fpEncode, fpDecode, fpPack, fpShortest, fpExact, parseDec, genTwos, parse, parseReal, fracDigits, realText, genConvertReal, fmt, digits, genConvert, genArith, genLogic, calcLogic, autoWidth, state: S, render: full };
+  window.BitLab = { genFloat, fpEncode, fpDecode, fpPack, fpShortest, fpExact, parseDec, genTwos, genBias, biasEval, parse, parseReal, fracDigits, realText, genConvertReal, fmt, digits, genConvert, genArith, genLogic, calcLogic, autoWidth, state: S, render: full };
   // #endregion
 })();

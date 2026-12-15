@@ -1,0 +1,155 @@
+/* Logic Lab · ergänzt tv.css, bits.css (Bühne/Player), data.css (Rechenzeilen, Tabellen) und fx.css */
+.ovl {
+  text-decoration: overline;
+  text-decoration-thickness: 1.5px;
+}
+.fx {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+.ttab {
+  width: auto;
+  margin: 0 auto;
+  font-family: var(--mono);
+}
+.ttab th,
+.ttab td {
+  text-align: center;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.ttab .mi {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 0.75rem;
+}
+.ttab th.tv,
+.ttab td.tv {
+  color: var(--text-muted);
+}
+.ttab td.one {
+  color: var(--text);
+  font-weight: 700;
+}
+.ttab td:not(.one):not(.tv):not(.mk) {
+  color: var(--text-muted);
+}
+.ttab .fcol {
+  background: var(--accent-soft);
+}
+.ttab th.fcol {
+  color: var(--accent);
+}
+.ttab .fresh {
+  animation: lgIn 0.4s ease both;
+}
+.ttab td.mk {
+  font-weight: 700;
+}
+.ttab tr.hl td.mk {
+  color: var(--bad);
+}
+.ttab [data-tcell] {
+  cursor: pointer;
+  user-select: none;
+}
+.ttab [data-tcell]:hover {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@keyframes lgIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.kvwrap {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  margin: 6px 0 12px;
+}
+.kv {
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-family: var(--mono);
+}
+.kv th {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 2px 6px;
+}
+.kv th.kvc {
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+.kv td {
+  position: relative;
+  width: 64px;
+  height: 58px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: box-shadow 0.3s;
+}
+.kv td b {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+.kv td.one b {
+  color: var(--text);
+}
+.kv td small {
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+.gbs {
+  position: absolute;
+  right: 4px;
+  bottom: 3px;
+  display: flex;
+  gap: 2px;
+}
+.gb {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  font: 700 0.6rem var(--mono);
+  font-style: normal;
+  color: #111;
+  background: var(--g);
+}
+.glist {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+.glist span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ttab .fresh {
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  .kv td {
+    width: 52px;
+    height: 48px;
+  }
+  .ttab th,
+  .ttab td {
+    padding: 3px 6px;
+  }
+}

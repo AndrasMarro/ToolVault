@@ -1,0 +1,130 @@
+/* Sys Lab · ergänzt tv.css, bits.css (Bühne/Player), data.css (Rechenzeilen, Tabellen) und fx.css */
+
+/* chmod-Raster: Wer × r/w/x, anklickbar */
+.permgrid {
+  display: grid;
+  grid-template-columns: minmax(7em, auto) repeat(3, minmax(3.2em, 4.5em)) 2.6em;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  margin: 4px auto 10px;
+  font-family: var(--mono);
+}
+.pg-h {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.pg-who {
+  font-size: 0.88rem;
+}
+.pg-who.sp {
+  color: var(--text-muted);
+}
+.pg-d {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.pcell {
+  height: 2.4rem;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.pcell.on {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: var(--accent);
+  color: var(--text);
+  font-weight: 700;
+}
+.pcell[tabindex='-1'] {
+  cursor: default;
+}
+.pg-sp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.pg-sp small {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.plist {
+  margin: 10px 0 4px;
+  padding-left: 1.2em;
+  line-height: 1.6;
+}
+
+/* Cron: fünf Felder nebeneinander */
+.crong {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.cg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-align: center;
+  transition: opacity 0.25s, border-color 0.25s, background 0.25s;
+}
+.cg code {
+  font-size: 1.1rem;
+  font-weight: 700;
+  word-break: break-all;
+}
+.cg span {
+  font-size: 0.78rem;
+}
+.cg small {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.cg.on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.cg.on span::before {
+  content: '▲ ';
+}
+.cg.dim {
+  opacity: 0.45;
+}
+.runs {
+  margin: 0 0 6px;
+  padding-left: 1.8em;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .permgrid {
+    grid-template-columns: minmax(5.4em, auto) repeat(3, minmax(2.4em, 1fr)) 2em;
+    gap: 4px;
+  }
+  .pg-who {
+    font-size: 0.76rem;
+  }
+  .crong {
+    gap: 3px;
+  }
+  .cg code {
+    font-size: 0.9rem;
+  }
+  .cg span {
+    font-size: 0.66rem;
+  }
+}

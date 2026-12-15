@@ -1,0 +1,166 @@
+/* Audio Lab · ergänzt tv.css, bits.css (Bühne/Player), data.css (Rechenzeilen, Tabellen) und fx.css */
+.inrow .field:not(.grow) {
+  flex: 1 1 9em;
+}
+.inrow .field input[type='range'] {
+  padding: 0;
+  height: 2.6em;
+  accent-color: var(--accent);
+}
+.tap {
+  align-self: flex-end;
+  min-width: 7em;
+  justify-content: center;
+}
+.dbscale {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.4em, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+.dbscale span {
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: 0.75rem var(--mono);
+  text-align: center;
+}
+.dbscale i {
+  font-style: normal;
+  color: var(--text-muted);
+}
+.pianowrap,
+.smplwrap,
+.wavebox {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 12px;
+  overflow-x: auto;
+}
+.piano {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  overflow: visible;
+}
+.wk {
+  fill: #f2f2f2;
+  stroke: #777;
+  stroke-width: 0.8;
+}
+.bk {
+  fill: #1c1c1c;
+  stroke: #000;
+}
+.wk.on,
+.bk.on {
+  fill: var(--accent);
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+.kl {
+  font: 600 8px var(--mono);
+  text-anchor: middle;
+  fill: #555;
+}
+.kl.on {
+  font-size: 10px;
+  fill: var(--text);
+}
+.wk.on + .kl.on {
+  fill: #000;
+}
+.smpl {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+}
+.wave {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+.axis {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+.lvl {
+  stroke: var(--border);
+  stroke-dasharray: 2 4;
+}
+.sigl {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+}
+.stem {
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+.smp {
+  fill: var(--accent);
+}
+.stair {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.alias {
+  fill: none;
+  stroke: #e5675a;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+}
+.bar {
+  fill: var(--accent);
+}
+.slbl {
+  font: 600 11px var(--mono);
+  fill: var(--text-muted);
+  text-anchor: middle;
+}
+.slbl.l {
+  text-anchor: start;
+}
+.slbl.r {
+  text-anchor: end;
+}
+.htable.tempo td small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+.htable.tempo tr.hl td {
+  background: var(--accent-soft);
+}
+.scopes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.scopes figure {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+.scopes figcaption {
+  font: 0.72rem var(--mono);
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.scopes canvas {
+  display: block;
+  width: 100%;
+  height: 150px;
+}
+@media (max-width: 640px) {
+  .scopes {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,175 @@
+/* E-Lab · ergänzt tv.css, bits.css (Bühne/Player), data.css (Rechenzeilen, Tabellen) und fx.css */
+.inrow .field:not(.grow) {
+  flex: 1 1 9em;
+}
+.ohmgrid {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.tri {
+  width: 170px;
+  display: block;
+}
+.board .tri {
+  width: 150px;
+  margin: 0 auto 10px;
+}
+.tri-edge {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.tri-c {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 2.5;
+  transition: fill 0.3s, stroke 0.3s;
+}
+.tri-c.on {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+.tri-t {
+  font: 700 26px var(--mono);
+  fill: var(--text);
+  text-anchor: middle;
+}
+.netwrap {
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  margin: 4px 0 12px;
+}
+.net,
+.res,
+.rc {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.res {
+  max-width: 380px;
+}
+.wire,
+.lead,
+.axis {
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  fill: none;
+}
+.lead {
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.gap {
+  fill: var(--surface, var(--bg));
+  stroke: none;
+}
+.sym {
+  fill: var(--accent-soft);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.sym.coil {
+  fill: none;
+}
+.plate {
+  stroke: var(--text);
+  stroke-width: 3;
+}
+.pin {
+  fill: var(--bg);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.arrow {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: none;
+  marker-end: none;
+}
+.slbl {
+  font: 600 12px var(--mono);
+  fill: var(--text);
+  text-anchor: middle;
+}
+.slbl.l {
+  text-anchor: start;
+}
+.slbl.r {
+  text-anchor: end;
+}
+.slbl.v,
+.slbl.pct {
+  fill: var(--accent);
+}
+.body {
+  fill: #e6d3a7;
+  stroke: #b59d6c;
+  stroke-width: 1.5;
+}
+.band {
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 1;
+  animation: bl-fade 0.35s ease-out;
+}
+.band.empty {
+  fill: transparent;
+  stroke: #8a7a55;
+  stroke-dasharray: 3 3;
+}
+.blbl {
+  font: 600 11px var(--mono);
+  fill: var(--text);
+  text-anchor: middle;
+}
+.btick {
+  stroke: var(--text-muted);
+  stroke-width: 1;
+}
+.sw {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  vertical-align: -0.2em;
+  margin-right: 4px;
+}
+.htable.bands {
+  margin: 0 0 12px;
+}
+.curve {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.grid {
+  stroke: var(--border);
+  stroke-dasharray: 3 4;
+}
+.grid.on {
+  stroke: var(--text-muted);
+}
+.dot {
+  fill: var(--accent);
+}
+.tmark {
+  stroke: #e5675a;
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.tdot {
+  fill: #e5675a;
+}
+@media (max-width: 640px) {
+  .ohmgrid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+}

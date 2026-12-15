@@ -22,6 +22,7 @@ Everything runs locally in the browser – no build step, no backend. Open `inde
 | Logic Lab | `logic/` | Boolean algebra: expression → truth table, Karnaugh map with groups, minimal DNF/CNF (Quine–McCluskey), clickable truth table with don't-cares, equivalence check of two expressions – with worked steps |
 | Algo Lab | `algo/` | Bubble, selection, insertion, merge and quick sort animated with comparison/swap counts, linear and binary search, Big O growth table – step by step |
 | Sys Lab | `sys/` | chmod (octal ↔ rwx, clickable grid incl. setuid/setgid/sticky), cron expressions in plain language with next run times, HTTP status codes and methods |
+| Quanten Lab | `quant/` | Quantum physics: single qubit on the Bloch sphere with X/Y/Z/H/S/T gates (matrix × vector), circuits with 1–3 qubits (CNOT, CZ, SWAP, Toffoli) with state vector, entanglement check and simulated measurement, photon λ ↔ f ↔ E, hydrogen transitions (Bohr, spectral series), de Broglie wavelength and Heisenberg uncertainty – with worked steps |
 | Encode & Hash | `encode/` | Base64, URL, HTML, hex, binary, Unicode · MD5/SHA/HMAC · JWT |
 | Text Toolkit | `text/` | Word counts, case conversion, line operations, find & replace |
 | Regex Tester | `regex/` | Live regex matching with groups, replace preview and presets |

@@ -212,11 +212,146 @@
   }
   // #endregion
 
+  // #region Quellen: Primärquellen (Normen, RFCs, Originalartikel) + Übersichtsartikel
+  // Eintrag: [Titel, URL] oder [Titel, [deURL, enURL]]; Titel als String oder { de, en }
+  const W = (d, e) => ['https://de.wikipedia.org/wiki/' + d, 'https://en.wikipedia.org/wiki/' + (e || d)];
+  const RFC = (n, t) => ['RFC ' + n + ' – ' + t, 'https://www.rfc-editor.org/rfc/rfc' + n];
+  const DOI = (t, d) => [t, 'https://doi.org/' + d];
+  const SI_UNITS = ['BIPM – Das Internationale Einheitensystem (SI-Broschüre)', 'https://www.bipm.org/en/publications/si-brochure'];
+  const BINPREF = ['NIST – Binärpräfixe (KiB, MiB …, IEC 80000-13)', 'https://physics.nist.gov/cuu/Units/binary.html'];
+  const SOURCES = {
+    quant: [
+      ['NIST – CODATA-Naturkonstanten (h, c, e, mₑ, Rydberg)', 'https://physics.nist.gov/cuu/Constants/'],
+      ['NIST Atomic Spectra Database (Wasserstoff-Linien)', 'https://physics.nist.gov/PhysRefData/ASD/lines_form.html'],
+      DOI('N. Bohr (1913): On the Constitution of Atoms and Molecules. Phil. Mag. 26', '10.1080/14786441308634955'),
+      DOI('W. Heisenberg (1927): Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik. Z. Physik 43', '10.1007/BF01397280'),
+      DOI('J. S. Bell (1964): On the Einstein Podolsky Rosen Paradox. Physics 1', '10.1103/PhysicsPhysiqueFizika.1.195'),
+      DOI('D. Deutsch (1985): Quantum theory, the Church–Turing principle and the universal quantum computer. Proc. R. Soc. A 400', '10.1098/rspa.1985.0070'),
+      DOI('M. Nielsen, I. Chuang: Quantum Computation and Quantum Information. Cambridge University Press, 2010', '10.1017/CBO9780511976667'),
+      [{ de: 'Wikipedia: Bloch-Kugel', en: 'Wikipedia: Bloch sphere' }, W('Bloch-Kugel', 'Bloch_sphere')],
+      [{ de: 'Wikipedia: Materiewelle', en: 'Wikipedia: Matter wave' }, W('Materiewelle', 'Matter_wave')],
+    ],
+    bits: [
+      ['IEEE 754-2019 – Standard for Floating-Point Arithmetic', 'https://standards.ieee.org/ieee/754/6210/'],
+      DOI('D. Goldberg (1991): What Every Computer Scientist Should Know About Floating-Point Arithmetic. ACM Computing Surveys 23', '10.1145/103162.103163'),
+      [{ de: 'Wikipedia: Zweierkomplement', en: 'Wikipedia: Two’s complement' }, W('Zweierkomplement', "Two's_complement")],
+      [{ de: 'Wikipedia: Stellenwertsystem', en: 'Wikipedia: Positional notation' }, W('Stellenwertsystem', 'Positional_notation')],
+      ['Wikipedia: IEEE 754', W('IEEE_754')],
+    ],
+    data: [
+      DOI('R. W. Hamming (1950): Error Detecting and Error Correcting Codes. Bell System Technical Journal 29', '10.1002/j.1538-7305.1950.tb00463.x'),
+      DOI('D. A. Huffman (1952): A Method for the Construction of Minimum-Redundancy Codes. Proc. IRE 40', '10.1109/JRPROC.1952.273898'),
+      BINPREF,
+      RFC(3629, 'UTF-8'),
+      ['The Unicode Standard', 'https://www.unicode.org/versions/latest/'],
+      [{ de: 'Wikipedia: Zyklische Redundanzprüfung (CRC)', en: 'Wikipedia: Cyclic redundancy check' }, W('Zyklische_Redundanzprüfung', 'Cyclic_redundancy_check')],
+      [{ de: 'Wikipedia: Lauflängenkodierung', en: 'Wikipedia: Run-length encoding' }, W('Lauflängenkodierung', 'Run-length_encoding')],
+    ],
+    elab: [
+      SI_UNITS,
+      [{ de: 'Wikipedia: Ohmsches Gesetz', en: 'Wikipedia: Ohm’s law' }, W('Ohmsches_Gesetz', "Ohm's_law")],
+      [{ de: 'Wikipedia: E-Reihen (IEC 60063)', en: 'Wikipedia: E series of preferred numbers (IEC 60063)' }, W('E-Reihe', 'E_series_of_preferred_numbers')],
+      ['Wikipedia: Electronic color code (IEC 60062)', 'https://en.wikipedia.org/wiki/Electronic_color_code'],
+      [{ de: 'Wikipedia: Spannungsteiler', en: 'Wikipedia: Voltage divider' }, W('Spannungsteiler', 'Voltage_divider')],
+      [{ de: 'Wikipedia: RC-Glied', en: 'Wikipedia: RC circuit' }, W('RC-Glied', 'RC_circuit')],
+    ],
+    audio: [
+      DOI('C. E. Shannon (1949): Communication in the Presence of Noise. Proc. IRE 37', '10.1109/JRPROC.1949.232969'),
+      [{ de: 'Wikipedia: Nyquist-Shannon-Abtasttheorem', en: 'Wikipedia: Nyquist–Shannon sampling theorem' }, W('Nyquist-Shannon-Abtasttheorem', 'Nyquist–Shannon_sampling_theorem')],
+      [{ de: 'Wikipedia: Dezibel', en: 'Wikipedia: Decibel' }, W('Dezibel', 'Decibel')],
+      [{ de: 'Wikipedia: Kammerton a¹ = 440 Hz (ISO 16)', en: 'Wikipedia: A440 pitch standard (ISO 16)' }, W('Kammerton', 'A440_(pitch_standard)')],
+      ['Wikipedia: MIDI', W('Musical_Instrument_Digital_Interface')],
+    ],
+    net: [
+      RFC(791, 'Internet Protocol (IPv4)'),
+      RFC(950, 'Internet Standard Subnetting Procedure'),
+      RFC(4632, 'Classless Inter-domain Routing (CIDR)'),
+      RFC(1918, 'Address Allocation for Private Internets'),
+      RFC(3021, 'Using 31-Bit Prefixes on IPv4 Point-to-Point Links'),
+      RFC(4291, 'IP Version 6 Addressing Architecture'),
+      RFC(5952, 'A Recommendation for IPv6 Address Text Representation'),
+      ['IANA – Service Name and Transport Protocol Port Number Registry', 'https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml'],
+    ],
+    logic: [
+      DOI('M. Karnaugh (1953): The Map Method for Synthesis of Combinational Logic Circuits. Trans. AIEE 72', '10.1109/TCE.1953.6371932'),
+      DOI('W. V. Quine (1952): The Problem of Simplifying Truth Functions. Amer. Math. Monthly 59', '10.2307/2308219'),
+      DOI('E. J. McCluskey (1956): Minimization of Boolean Functions. Bell System Technical Journal 35', '10.1002/j.1538-7305.1956.tb03835.x'),
+      [{ de: 'Wikipedia: Karnaugh-Veitch-Diagramm', en: 'Wikipedia: Karnaugh map' }, W('Karnaugh-Veitch-Diagramm', 'Karnaugh_map')],
+      [{ de: 'Wikipedia: De Morgansche Gesetze', en: 'Wikipedia: De Morgan’s laws' }, W('De_Morgansche_Gesetze', "De_Morgan's_laws")],
+    ],
+    algo: [
+      DOI('C. A. R. Hoare (1962): Quicksort. The Computer Journal 5', '10.1093/comjnl/5.1.10'),
+      ['D. E. Knuth: The Art of Computer Programming, Vol. 3 – Sorting and Searching', 'https://www-cs-faculty.stanford.edu/~knuth/taocp.html'],
+      [{ de: 'Wikipedia: Sortierverfahren', en: 'Wikipedia: Sorting algorithm' }, W('Sortierverfahren', 'Sorting_algorithm')],
+      [{ de: 'Wikipedia: Landau-Symbole (O-Notation)', en: 'Wikipedia: Big O notation' }, W('Landau-Symbole', 'Big_O_notation')],
+      [{ de: 'Wikipedia: Binäre Suche', en: 'Wikipedia: Binary search' }, W('Binäre_Suche', 'Binary_search')],
+    ],
+    sys: [
+      ['POSIX (IEEE 1003.1) – chmod', 'https://pubs.opengroup.org/onlinepubs/9699919799/utilities/chmod.html'],
+      ['POSIX (IEEE 1003.1) – crontab', 'https://pubs.opengroup.org/onlinepubs/9699919799/utilities/crontab.html'],
+      ['Linux man page – chmod(1)', 'https://man7.org/linux/man-pages/man1/chmod.1.html'],
+      RFC(9110, 'HTTP Semantics (Statuscodes, Methoden)'),
+      RFC(6585, 'Additional HTTP Status Codes (429)'),
+      ['IANA – HTTP Status Code Registry', 'https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml'],
+      RFC(2324, 'Hyper Text Coffee Pot Control Protocol (418)'),
+    ],
+    svg: [
+      ['W3C – SVG 2: Paths', 'https://www.w3.org/TR/SVG2/paths.html'],
+      ['MDN – SVG-Attribut d', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/d'],
+    ],
+    icon: [
+      ['Apple – Human Interface Guidelines: App icons', 'https://developer.apple.com/design/human-interface-guidelines/app-icons'],
+      ['Android Developers – Adaptive icons', 'https://developer.android.com/develop/ui/views/launch/icon_design_adaptive'],
+      ['W3C – Web Application Manifest', 'https://www.w3.org/TR/appmanifest/'],
+    ],
+    color: [
+      ['W3C – CSS Color Module Level 4', 'https://www.w3.org/TR/css-color-4/'],
+      ['W3C – WCAG 2.2: Kontrast (1.4.3)', 'https://www.w3.org/TR/WCAG22/#contrast-minimum'],
+    ],
+    'unit-converter': [SI_UNITS, BINPREF],
+    encode: [
+      RFC(4648, 'Base16, Base32, Base64'),
+      RFC(3986, 'URI Generic Syntax (URL-Kodierung)'),
+      RFC(1321, 'MD5'),
+      ['NIST FIPS 180-4 – Secure Hash Standard (SHA-1, SHA-2)', 'https://csrc.nist.gov/pubs/fips/180-4/upd1/final'],
+      RFC(2104, 'HMAC'),
+      RFC(7519, 'JSON Web Token (JWT)'),
+    ],
+    generator: [RFC(9562, 'UUIDs (v4, v7)'), ['ULID Spec', 'https://github.com/ulid/spec']],
+    json: [RFC(8259, 'JSON')],
+    md: [
+      ['CommonMark Spec', 'https://spec.commonmark.org/'],
+      ['GitHub Flavored Markdown Spec', 'https://github.github.com/gfm/'],
+    ],
+    time: [RFC(3339, 'Date and Time on the Internet'), ['IANA – Time Zone Database', 'https://www.iana.org/time-zones']],
+    regex: [
+      ['ECMAScript Language Specification (RegExp)', 'https://tc39.es/ecma262/'],
+      ['MDN – Reguläre Ausdrücke', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions'],
+    ],
+    password: [DOI('NIST SP 800-63B – Digital Identity Guidelines: Authentication', '10.6028/NIST.SP.800-63b')],
+    qr: [['ISO/IEC 18004:2015 – QR Code', 'https://www.iso.org/standard/62021.html']],
+  };
+  let sources = null;
+  function paintSources() {
+    if (!sources) return;
+    const de = root.lang === 'de';
+    const list = SOURCES[sources.dataset.key];
+    const txt = (x) => (typeof x === 'string' ? x : de ? x.de : x.en);
+    const url = (u) => (Array.isArray(u) ? (de ? u[0] : u[1]) : u);
+    const open = sources.open;
+    sources.innerHTML =
+      '<summary>📚 ' + (de ? 'Quellen' : 'Sources') + ' (' + list.length + ')</summary>' +
+      '<p>' + (de ? 'Formeln, Konstanten und Regeln in diesem Tool stützen sich auf diese Quellen: Normen, RFCs und Originalartikel, dazu Übersichtsartikel zum Nachlesen.' : 'Formulas, constants and rules in this tool are based on these sources: standards, RFCs and original papers, plus overview articles for further reading.') + '</p>' +
+      '<ol>' + list.map(([t, u]) => '<li><a href="' + url(u) + '" target="_blank" rel="noopener">' + txt(t) + ' ↗</a></li>').join('') + '</ol>';
+    sources.open = open;
+  }
+  // #endregion
+
   // #region Einblenden beim Hinscrollen
   function setupReveal() {
     if (mode === 'off' || !('IntersectionObserver' in window)) return;
     const all = Array.from(
-      document.querySelectorAll('.grid > .card, .wrap .box, .panel-grid > .panel, .container .card, .tool-grid > .card'),
+      document.querySelectorAll('.grid .card, .wrap .box, .panel-grid > .panel, .container .card, .tool-grid > .card'),
     );
     // nur sichtbare Elemente unterhalb des Bildschirms, keine verschachtelten
     const els = all.filter((el) => {
@@ -283,13 +418,34 @@
       paintRelated();
       new MutationObserver(paintRelated).observe(root, { attributes: true, attributeFilter: ['lang'] });
     }
+    // Quellen über dem Footer
+    const footer = document.querySelector('.wrap > .footer, footer.footer');
+    if (footer && SOURCES[key] && !embedded) {
+      sources = document.createElement('details');
+      sources.className = 'sources';
+      sources.dataset.key = key;
+      footer.before(sources);
+      paintSources();
+      new MutationObserver(paintSources).observe(root, { attributes: true, attributeFilter: ['lang'] });
+    }
+    // Skript nicht geladen (z. B. kurz nach einem Deploy): Hinweis statt leerer Seite
+    addEventListener('load', () =>
+      setTimeout(() => {
+        const h1 = document.querySelector('.hero h1[data-i18n-html], .hero h1[data-i18n]');
+        if (!h1 || h1.textContent.trim()) return;
+        const p = document.createElement('p');
+        p.className = 'load-fail';
+        p.textContent = '⚠ Die Seite wurde nicht vollständig geladen – bitte neu laden (Strg + F5). · The page did not load completely – please reload (Ctrl + F5).';
+        h1.before(p);
+      }, 1500),
+    );
     // Karten nacheinander einblenden
-    document.querySelectorAll('.grid > .card').forEach((c, i) => c.style.setProperty('--i', i));
+    document.querySelectorAll('.grid .card').forEach((c, i) => c.style.setProperty('--i', i));
     if (!embedded) setupReveal();
     // Pointer-Licht auf Karten und Boxen (nur Maus)
     if (matchMedia('(hover: hover)').matches) {
       document.addEventListener('pointermove', (e) => {
-        const el = e.target.closest && e.target.closest('.grid > .card');
+        const el = e.target.closest && e.target.closest('.grid .card');
         if (!el) return;
         const r = el.getBoundingClientRect();
         el.style.setProperty('--mx', e.clientX - r.left + 'px');
